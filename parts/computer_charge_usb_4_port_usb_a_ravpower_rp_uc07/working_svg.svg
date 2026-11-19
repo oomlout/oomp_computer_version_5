@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 519" width="760" height="519" role="img" aria-labelledby="title desc">
+  <title id="title">RAVPower RP-UC07 housing dimensions</title>
+  <desc id="desc">Nominal envelope in millimetres. Width 59, depth 90, height 25.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #183339 }
+    .view { font-size: 12px; font-weight: bold; letter-spacing: 1.4px }
+    .body { fill: #e1f0ec; stroke: #225a58; stroke-width: 2 }
+    .dim { fill: none; stroke: #537576; stroke-width: 1.25 }
+    .measure { font-size: 15px; text-anchor: middle }
+  </style>
+  <rect width="760" height="519" fill="#fafcf9"/>
+  <text x="30" y="44" font-size="28" font-weight="bold">RAVPower RP-UC07</text>
+  <text x="30" y="69" font-size="15">Black 40 W iSmart desktop charger, Japan listing</text>
+  <path d="M30 86H730 M30 365H730" stroke="#b8ccc8"/>
+  <text class="view" x="30" y="115">PLAN</text>
+  <text class="view" x="403" y="115">FRONT ENVELOPE</text>
+  
+  
+  
+  <g transform="translate(178 232)">
+    
+    <rect class="body" x="-53.75555555555555" y="-82.0" width="107.5111111111111" height="164.0"/>
+    
+    <g transform="translate(0 97.0)">
+      <path class="dim" d="M-53.75555555555555 -5v10m0 -5h107.5111111111111m0 -5v10"/>
+      <text class="measure" y="23">59 mm</text>
+    </g>
+    
+    <g transform="translate(68.75555555555556 0)">
+      <path class="dim" d="M-5 -82.0h10m-5 0v164.0m-5 0h10"/>
+      <text class="measure" transform="translate(17 0) rotate(-90)">90 mm</text>
+    </g>
+    
+  </g>
+  <g transform="translate(545 232)">
+    <rect class="body" x="-53.75555555555555" y="-22.77777777777778" width="107.5111111111111" height="45.55555555555556"/>
+    <g transform="translate(66.75555555555556 0)">
+      <path class="dim" d="M-4 -22.77777777777778h8m-4 0v45.55555555555556m-4 0h8"/>
+      <text x="9" y="5" font-size="15">25 mm</text>
+    </g>
+  </g>
+  
+  <text x="30" y="393" font-size="17">4 × USB-A · 5 V charging outputs</text>
+  
+  <text x="30" y="417" font-size="13">Nominal housing envelope. Connector clearances and mounting features require measurement.</text>
+  
+  <text class="view" x="30" y="451">CONNECTIONS</text>
+  <g transform="translate(0 480)">
+    <g stroke="#537576" fill="none">
+      <path d="M248 0h50m-7 -4 7 4 -7 4 M457 0h48m-7 -4 7 4 -7 4"/>
+      
+    </g>
+    <rect x="304" y="-16" width="147" height="32" rx="4" class="body"/>
+    <g class="measure">
+      <text x="140" y="5">AC mains via cord</text>
+      <text x="378" y="5" font-weight="bold">RP-UC07</text>
+      <text x="619" y="5">4 USB-A charging outputs</text>
+    </g>
+  </g>
+  
+</svg>

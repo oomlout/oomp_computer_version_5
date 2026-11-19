@@ -1,0 +1,76 @@
+assets:
+  datasheet.pdf:
+    title: NETGEAR unmanaged switch family datasheet
+    url: https://www.downloads.netgear.com/files/GDC/GS116v3/GS105v5_GS108v4_GS116v3_DS.pdf
+  image.png:
+    title: NETGEAR GS105 product photograph
+    url: https://assets.netgear.com/transform/5f76d7a4-b273-49e0-a16f-86f6fe010fef/GS105_productcarousel_hero_image
+  installation_guide.pdf:
+    title: NETGEAR installation guide
+    url: https://www.downloads.netgear.com/files/GDC/GS105V5/GS105v5_GS108v4_IG_EN.pdf
+connection_diagram:
+  bidirectional_output: true
+  input: 12 V DC adapter
+  output: 5 gigabit Ethernet ports
+device_type: switch
+display_name: NETGEAR GS105
+envelope:
+  depth_mm: 94
+  height_mm: 27
+  shape: rectangular
+  width_mm: 101
+family: network
+interface:
+  connector: RJ45
+  count: 5
+  function: 10/100/1000BASE-T Ethernet
+manufacturer: netgear
+manufacturer_model: GS105
+oobb_details:
+  envelope:
+    depth_mm: 94
+    height_mm: 27
+    shape: rectangular
+    width_mm: 101
+  oobb_name: device_envelope
+  oobb_type: device_envelope
+  resolution: 128
+  run_scad: true
+  run_solidcraft: working_scad
+oobb_type: device_envelope
+part_number: gs105
+research_notes:
+- The catalogue key covers the GS105. The dimensions and power data describe hardware
+  revision v5. Read the underside revision label before using the model for fit.
+- The joint installation guide explicitly labels width, depth and height as 101, 94
+  and 27 mm. The family datasheet lists 94 x 100 x 27 mm without axis labels. The
+  model follows the installation guide.
+- Port centres, rear power-jack clearance and wall-mount slots need measurement on
+  the unit.
+source_checked: '2026-11-19'
+sources:
+  NETGEAR GS105 product page: https://www.netgear.com/business/wired/switches/unmanaged/gs105/
+  NETGEAR family datasheet, GS105v5 column on page 3: https://www.downloads.netgear.com/files/GDC/GS116v3/GS105v5_GS108v4_GS116v3_DS.pdf
+  NETGEAR installation guide, GS105v5 specifications table: https://www.downloads.netgear.com/files/GDC/GS105V5/GS105v5_GS108v4_IG_EN.pdf
+specifications:
+  Enclosure: Fanless metal case, desktop or wall mounting
+  Mass: Approximately 250 g
+  Power: 12 V DC, 0.5 A external adapter, 2.7 W maximum switch consumption
+  Switching bandwidth: 10 Gbit/s
+taxonomy_1: computer
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: netgear
+taxonomy_15: gs105
+taxonomy_2: network
+taxonomy_3: switch
+taxonomy_4: 5_port
+taxonomy_5: ''
+taxonomy_6: ''
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+variant: GS105v5 unmanaged gigabit switch
+variant_slug: 5_port

@@ -1,0 +1,52 @@
+# {{ p.display_name | default(p.name) }}
+
+{{ p.variant | default('') }}
+{% for name, asset in p.get('assets', {}).items() if name in ['image.png', 'image.jpg'] %}
+![{{ asset.title }}]({{ name }})
+{% endfor %}
+## Identification
+
+| Field | Value |
+| --- | --- |
+| OOMP ID | `{{ p.id }}` |
+| Manufacturer model | {{ p.manufacturer_model | default(p.part_number) }} |
+{% if p.interface -%}
+| Interfaces | {{ p.interface.count }} × {{ p.interface.connector }} · {{ p.interface.function }} |
+{% endif -%}
+{% if p.envelope -%}
+| Housing (W × D × H) | {{ p.envelope.width_mm }} × {{ p.envelope.depth_mm }} × {{ p.envelope.height_mm }} mm |
+{% endif -%}
+{% for key, value in p.get('specifications', {}).items() -%}
+| {{ key }} | {{ value }} |
+{% endfor %}
+{% if 'working_svg.svg' in files %}
+![Dimensioned housing envelope](working_svg.svg)
+{% endif %}
+[Catalogue record](working.yaml) · [Stock label](label_oomp.svg){% if '3dpr.scad' in files %} · [OpenSCAD model](3dpr.scad){% endif %}{% if '3dpr.stl' in files %} · [STL model](3dpr.stl){% endif %}
+{% if 'true.step' in files %}
+[STEP model](true.step) · [Editable SolidCraft model](true.solidcraft)
+{% endif %}
+
+{% if p.research_notes %}
+## Research and measurements
+
+{% for note in p.research_notes -%}
+- {{ note }}
+{% endfor %}
+{% endif %}
+{% if p.sources %}
+## Manufacturer references
+
+Sources checked {{ p.source_checked | default('during catalogue entry') }}.
+
+{% for title, url in p.sources.items() -%}
+- [{{ title }}]({{ url }})
+{% endfor %}
+{% endif %}
+{% if p.assets %}
+## Reference files
+
+{% for name, asset in p.assets.items() -%}
+- {{ asset.title }} · [Local copy](../../source_file/research/{{ p.id }}/{{ name }}) · [Manufacturer original]({{ asset.url }})
+{% endfor %}
+{% endif %}

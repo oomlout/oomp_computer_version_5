@@ -1,0 +1,64 @@
+{% set sheet_height = 519 if part.connection_diagram else 435 -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 {{ sheet_height }}" width="760" height="{{ sheet_height }}" role="img" aria-labelledby="title desc">
+  <title id="title">{{ part.display_name }} housing dimensions</title>
+  <desc id="desc">Nominal envelope in millimetres. Width {{ e.width_mm }}, depth {{ e.depth_mm }}, height {{ e.height_mm }}.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #183339 }
+    .view { font-size: 12px; font-weight: bold; letter-spacing: 1.4px }
+    .body { fill: #e1f0ec; stroke: #225a58; stroke-width: 2 }
+    .dim { fill: none; stroke: #537576; stroke-width: 1.25 }
+    .measure { font-size: 15px; text-anchor: middle }
+  </style>
+  <rect width="760" height="{{ sheet_height }}" fill="#fafcf9"/>
+  <text x="30" y="44" font-size="28" font-weight="bold">{{ part.display_name }}</text>
+  <text x="30" y="69" font-size="15">{{ part.variant | default(part.manufacturer_model) }}</text>
+  <path d="M30 86H730 M30 365H730" stroke="#b8ccc8"/>
+  <text class="view" x="30" y="115">PLAN</text>
+  <text class="view" x="403" y="115">FRONT ENVELOPE</text>
+  {% set w = e.width_mm * scale %}
+  {% set d = e.depth_mm * scale %}
+  {% set h = e.height_mm * scale %}
+  <g transform="translate(178 232)">
+    {% if e.shape == 'round' %}
+    <circle class="body" r="{{ w/2 }}"/>
+    {% else %}
+    <rect class="body" x="{{ -w/2 }}" y="{{ -d/2 }}" width="{{ w }}" height="{{ d }}"/>
+    {% endif %}
+    <g transform="translate(0 {{ d/2 + 15 }})">
+      <path class="dim" d="M{{ -w/2 }} -5v10m0 -5h{{ w }}m0 -5v10"/>
+      <text class="measure" y="23">{{ 'Ø ' if e.shape == 'round' else '' }}{{ e.width_mm }} mm</text>
+    </g>
+    {% if e.shape != 'round' %}
+    <g transform="translate({{ w/2 + 15 }} 0)">
+      <path class="dim" d="M-5 {{ -d/2 }}h10m-5 0v{{ d }}m-5 0h10"/>
+      <text class="measure" transform="translate(17 0) rotate(-90)">{{ e.depth_mm }} mm</text>
+    </g>
+    {% endif %}
+  </g>
+  <g transform="translate(545 232)">
+    <rect class="body" x="{{ -w/2 }}" y="{{ -h/2 }}" width="{{ w }}" height="{{ h }}"/>
+    <g transform="translate({{ w/2 + 13 }} 0)">
+      <path class="dim" d="M-4 {{ -h/2 }}h8m-4 0v{{ h }}m-4 0h8"/>
+      <text x="9" y="5" font-size="15">{{ e.height_mm }} mm</text>
+    </g>
+  </g>
+  {% if part.interface %}
+  <text x="30" y="393" font-size="17">{{ part.interface.count }} × {{ part.interface.connector }} · {{ part.interface.function }}</text>
+  {% endif %}
+  <text x="30" y="417" font-size="13">Nominal housing envelope. Connector clearances and mounting features require measurement.</text>
+  {% if part.connection_diagram %}
+  <text class="view" x="30" y="451">CONNECTIONS</text>
+  <g transform="translate(0 480)">
+    <g stroke="#537576" fill="none">
+      <path d="M248 0h50m-7 -4 7 4 -7 4 M457 0h48m-7 -4 7 4 -7 4"/>
+      {% if part.connection_diagram.bidirectional_output %}<path d="M464 -4l-7 4 7 4"/>{% endif %}
+    </g>
+    <rect x="304" y="-16" width="147" height="32" rx="4" class="body"/>
+    <g class="measure">
+      <text x="140" y="5">{{ part.connection_diagram.input }}</text>
+      <text x="378" y="5" font-weight="bold">{{ part.manufacturer_model }}</text>
+      <text x="619" y="5">{{ part.connection_diagram.output }}</text>
+    </g>
+  </g>
+  {% endif %}
+</svg>

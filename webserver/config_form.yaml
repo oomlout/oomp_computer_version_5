@@ -1,0 +1,32 @@
+default_family: network
+families:
+  network:
+    label: Network equipment
+    description: Add a computer network part. Use lowercase underscore names in the taxonomy fields.
+    defaults:
+      family: network
+    fields: &computer_fields
+      - name: display_name
+        label: Display name
+        required: true
+      - name: device_type
+        label: Device type (taxonomy 3)
+        placeholder: switch
+        required: true
+      - name: variant_slug
+        label: Variant (taxonomy 4)
+        placeholder: 5_port
+      - name: manufacturer
+        label: Manufacturer (taxonomy 14)
+        required: true
+      - name: part_number
+        label: Part number (taxonomy 15)
+        required: true
+      - name: manufacturer_model
+        label: Model as printed on the product
+  charge:
+    label: Charging equipment
+    description: Add a computer charging part. Use lowercase underscore names in the taxonomy fields.
+    defaults:
+      family: charge
+    fields: *computer_fields

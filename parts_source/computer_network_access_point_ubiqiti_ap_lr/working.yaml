@@ -1,0 +1,71 @@
+assets:
+  image.png:
+    title: Ubiquiti package-contents illustration
+    url: https://dl.ubnt.com/qsg/UAP_UAP-LR/image/UniFi-Top-Contents.png
+  ports.png:
+    title: Ubiquiti underside illustration with Ethernet and reset callouts
+    url: https://dl.ubnt.com/qsg/UAP_UAP-LR/image/UAP_UAP-LR_Ports_callouts.png
+  quick_start.pdf:
+    title: Ubiquiti UAP and UAP-LR quick-start guide
+    url: https://dl.ubnt.com/guides/UniFi/UniFi_AP_QSG.pdf
+connection_diagram:
+  bidirectional_output: true
+  input: Ethernet + 24 V passive PoE
+  output: 2.4 GHz Wi-Fi clients
+device_type: access_point
+display_name: Ubiquiti UniFi AP Long Range
+envelope:
+  depth_mm: 200
+  height_mm: 36.5
+  shape: round
+  width_mm: 200
+family: network
+interface:
+  connector: RJ45
+  count: 1
+  function: 10/100 Ethernet and passive PoE
+manufacturer: ubiqiti
+manufacturer_model: UAP-LR
+oobb_details:
+  envelope:
+    depth_mm: 200
+    height_mm: 36.5
+    shape: round
+    width_mm: 200
+  oobb_name: device_envelope
+  oobb_type: device_envelope
+  resolution: 128
+  run_scad: true
+  run_solidcraft: working_scad
+oobb_type: device_envelope
+part_number: ap_lr
+research_notes:
+- The catalogue spelling ubiqiti/ap_lr refers to the original Ubiquiti UAP-LR. The
+  AC-LR and U6-LR have different housings.
+- The guide gives the overall diameter and height. The cylindrical model bounds the
+  domed housing. Measure the bracket, cable exit and socket recess before designing
+  a mount.
+source_checked: '2026-11-19'
+sources:
+  Ubiquiti quick-start guide, Specifications and Ports: https://dl.ubnt.com/qsg/UAP_UAP-LR/UAP_UAP-LR_EN.html
+specifications:
+  Mass: 290 g bare, 430 g with mounting kit
+  Mounting: Ceiling or wall using the twist-lock bracket
+  Power: 24 V passive PoE injector supplied, 6 W maximum draw
+  Radio: 2.4 GHz, 802.11b/g/n
+taxonomy_1: computer
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ubiqiti
+taxonomy_15: ap_lr
+taxonomy_2: network
+taxonomy_3: access_point
+taxonomy_4: ''
+taxonomy_5: ''
+taxonomy_6: ''
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+variant: Original 2.4 GHz 802.11n model
