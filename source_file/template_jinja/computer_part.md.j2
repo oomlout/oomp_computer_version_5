@@ -24,13 +24,18 @@
 | Mounting hole centres | {{ fan.hole_pitch_mm }} × {{ fan.hole_pitch_mm }} mm |
 | Mounting holes | 4 × Ø{{ fan.hole_diameter_mm }} mm |
 {% endif -%}
+{% if p.mother_board_dimensions -%}
+{% set board = p.mother_board_dimensions -%}
+| Bare PCB (W × D × H) | {{ board.width_mm }} × {{ board.depth_mm }} × {{ board.thickness_mm }} mm |
+| Mounting holes | {{ board.mounts | length }} × Ø{{ board.hole_diameter_mm }} mm |
+{% endif -%}
 {% for key, value in p.get('specifications', {}).items() -%}
 | {{ key }} | {{ value }} |
 {% endfor %}
 {% if 'working_svg.svg' in files %}
-![{{ 'Dimensioned fan mounting drawing' if p.fan_dimensions else 'Dimensioned housing envelope' }}](working_svg.svg)
+![{{ 'Dimensioned fan mounting drawing' if p.fan_dimensions else 'Dimensioned motherboard mounting drawing' if p.mother_board_dimensions else 'Dimensioned housing envelope' }}](working_svg.svg)
 {% endif %}
-[Catalogue record](working.yaml) · [Stock label](label_oomp.svg){% if '3dpr.scad' in files %} · [OpenSCAD model](3dpr.scad){% endif %}{% if '3dpr.stl' in files %} · [STL model](3dpr.stl){% endif %}{% if p.fan_dimensions and '3dpr.png' in files %} · [Model preview](3dpr.png){% endif %}
+[Catalogue record](working.yaml) · [Stock label](label_oomp.svg){% if '3dpr.scad' in files %} · [OpenSCAD model](3dpr.scad){% endif %}{% if '3dpr.stl' in files %} · [STL model](3dpr.stl){% endif %}{% if (p.fan_dimensions or p.mother_board_dimensions) and '3dpr.png' in files %} · [Model preview](3dpr.png){% endif %}
 {% if 'true.step' in files %}
 [STEP model](true.step) · [Editable SolidCraft model](true.solidcraft)
 {% endif %}

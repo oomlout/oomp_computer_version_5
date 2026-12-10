@@ -19,6 +19,6 @@
 - [Computer Component Hard Drive 2 5 Inch](computer_component_hard_drive_2_5_inch/README.md)
 - [Computer Component Hard Drive 3 5 Inch](computer_component_hard_drive_3_5_inch/README.md)
 - [Computer Component Mother Board Atx](computer_component_mother_board_atx/README.md)
-- [Computer Component Mother Board Micro Atx](computer_component_mother_board_micro_atx/README.md)
+- [MicroATX motherboard](computer_component_mother_board_micro_atx/README.md)
 - [Ubiquiti UniFi AP Long Range](computer_network_access_point_ubiqiti_ap_lr/README.md)
 - [NETGEAR GS105](computer_network_switch_5_port_netgear_gs105/README.md)

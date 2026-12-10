@@ -34,6 +34,15 @@ def draw_fan(**kwargs):
     output.write_text(template.render(part=part, fan=part["fan_dimensions"]), encoding="utf-8")
 
 
+def draw_mother_board(**kwargs):
+    part = kwargs["part"]
+    output = kwargs["output"]
+    template_root = kwargs.get("template_root", "source_file/template_jinja")
+    environment = Environment(loader=FileSystemLoader(template_root), autoescape=True)
+    template = environment.get_template("computer_mother_board.svg.j2")
+    output.write_text(template.render(part=part, board=part["mother_board_dimensions"]), encoding="utf-8")
+
+
 def make_svg(**kwargs):
     typ = svg_help.get_typ(**kwargs)
     oomp_mode = "project"
@@ -54,6 +63,10 @@ def make_svg(**kwargs):
             if kwargs["save_type"] == "all":
                 output = Path(part["directory"]) / "working_svg.svg"
                 draw_fan(part=part, output=output, **kwargs)
+        elif part.get("mother_board_dimensions"):
+            if kwargs["save_type"] == "all":
+                output = Path(part["directory"]) / "working_svg.svg"
+                draw_mother_board(part=part, output=output, **kwargs)
         elif part.get("envelope"):
             if kwargs["save_type"] == "all":
                 output = Path(part["directory"]) / "working_svg.svg"
@@ -94,7 +107,7 @@ def get_parts(kwargs, oomp_mode):
 
         if not isinstance(loaded_part, dict):
             continue
-        if loaded_part.get("envelope") or loaded_part.get("fan_dimensions"):
+        if any(loaded_part.get(key) for key in ("envelope", "fan_dimensions", "mother_board_dimensions")):
             parts.append(loaded_part)
             continue
 

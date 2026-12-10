@@ -253,7 +253,8 @@ def make_scad_generic(part):
 
         # The generic "all" exporter also asks OpenSCAD for 2-D DXF/SVG.
         # Catalogue models are solids and have separate dimensioned drawings.
-        device_exports = part.get("oobb_type") in ("device_envelope", "computer_fan") and save_type == "all"
+        component_types = ("computer_fan", "computer_mother_board")
+        device_exports = part.get("oobb_type") in ("device_envelope", *component_types) and save_type == "all"
         scad_path = f"{folder}/{mode}.scad"
         oobb.opsc_make_object(scad_path, thing["components"], mode=mode,
                               save_type="none" if device_exports else save_type,
@@ -264,7 +265,7 @@ def make_scad_generic(part):
             import shutil
             import subprocess
             executable = shutil.which("openscad.com") or "openscad"
-            stl_format = ["--export-format", "binstl"] if part.get("oobb_type") == "computer_fan" else []
+            stl_format = ["--export-format", "binstl"] if part.get("oobb_type") in component_types else []
             subprocess.run([executable, *stl_format, "-o", f"{folder}/{mode}.stl", scad_path], check=True)
             subprocess.run([executable, "--autocenter", "--viewall", "-o",
                             f"{folder}/{mode}.png", scad_path], check=True)

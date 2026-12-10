@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">MicroATX motherboard mounting drawing</title>
+  <desc id="desc">Top view of the 243.84 by 243.84 mm PCB. Nine mounting centres are listed from the upper left board corner.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5 0 10Z" fill="#147d83"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #183339 }
+    .measure, .table { font-variant-numeric: tabular-nums; font-size: 14px }
+    .label { font-weight: bold; font-size: 12px; letter-spacing: 1px }
+    .extension, .dimension { fill: none; stroke: #147d83; stroke-width: 1.1 }
+    .dimension { marker-start: url(#arrow); marker-end: url(#arrow) }
+    .rule { stroke: #b8ccc8 }
+  </style>
+  <rect width="760" height="520" fill="#fafcf9"/>
+  <text x="30" y="28" font-size="11" letter-spacing="1.4" fill="#147d83">OOMP / COMPUTER / MECHANICAL DRAWING</text>
+  <text x="30" y="58" font-size="25" font-weight="bold">MicroATX motherboard</text>
+  <path d="M30 75H730 M30 482H730" class="rule"/>
+  <g transform="translate(103 144)">
+    <rect width="320.0" height="320.0" fill="#e1f0ec" stroke="#225a58" stroke-width="1.5"/>
+    <path class="extension" d="M0 -3V-30 M320.0 -3V-30 M-3 0H-36 M-3 320.0H-36"/>
+    <path class="dimension" d="M0 -28H320.0 M-34 0V320.0"/>
+    <text class="measure" x="160.0" y="-34" text-anchor="middle">243.84</text>
+    <text class="measure" transform="translate(-40 160.0) rotate(-90)" text-anchor="middle">243.84</text>
+    <text class="label" x="160.0" y="-9" text-anchor="middle">REAR I/O EDGE</text>
+    <g transform="translate(45.0 13.333333333333334)">
+      <circle class="mounting-hole" r="2.598425196850394" fill="#fafcf9" stroke="#225a58">
+        <title>B, 34.29 mm from left, 10.16 mm from rear</title>
+      </circle>
+      <path d="M-4 0H4 M0 -4V4" stroke="#147d83" stroke-width=".6"/>
+      <text class="label" x="8" y="-5" text-anchor="start">B</text>
+    </g>
+    <g transform="translate(105.00000000000001 13.333333333333334)">
+      <circle class="mounting-hole" r="2.598425196850394" fill="#fafcf9" stroke="#225a58">
+        <title>C, 80.01 mm from left, 10.16 mm from rear</title>
+      </circle>
+      <path d="M-4 0H4 M0 -4V4" stroke="#147d83" stroke-width=".6"/>
+      <text class="label" x="8" y="-5" text-anchor="start">C</text>
+    </g>
+    <g transform="translate(311.6666666666667 43.333333333333336)">
+      <circle class="mounting-hole" r="2.598425196850394" fill="#fafcf9" stroke="#225a58">
+        <title>F, 237.49 mm from left, 33.02 mm from rear</title>
+      </circle>
+      <path d="M-4 0H4 M0 -4V4" stroke="#147d83" stroke-width=".6"/>
+      <text class="label" x="-8" y="-5" text-anchor="end">F</text>
+    </g>
+    <g transform="translate(105.00000000000001 216.66666666666666)">
+      <circle class="mounting-hole" r="2.598425196850394" fill="#fafcf9" stroke="#225a58">
+        <title>H, 80.01 mm from left, 165.1 mm from rear</title>
+      </circle>
+      <path d="M-4 0H4 M0 -4V4" stroke="#147d83" stroke-width=".6"/>
+      <text class="label" x="8" y="-5" text-anchor="start">H</text>
+    </g>
+    <g transform="translate(311.6666666666667 216.66666666666666)">
+      <circle class="mounting-hole" r="2.598425196850394" fill="#fafcf9" stroke="#225a58">
+        <title>J, 237.49 mm from left, 165.1 mm from rear</title>
+      </circle>
+      <path d="M-4 0H4 M0 -4V4" stroke="#147d83" stroke-width=".6"/>
+      <text class="label" x="-8" y="-5" text-anchor="end">J</text>
+    </g>
+    <g transform="translate(105.00000000000001 311.6666666666667)">
+      <circle class="mounting-hole" r="2.598425196850394" fill="#fafcf9" stroke="#225a58">
+        <title>L, 80.01 mm from left, 237.49 mm from rear</title>
+      </circle>
+      <path d="M-4 0H4 M0 -4V4" stroke="#147d83" stroke-width=".6"/>
+      <text class="label" x="8" y="-5" text-anchor="start">L</text>
+    </g>
+    <g transform="translate(311.6666666666667 311.6666666666667)">
+      <circle class="mounting-hole" r="2.598425196850394" fill="#fafcf9" stroke="#225a58">
+        <title>M, 237.49 mm from left, 237.49 mm from rear</title>
+      </circle>
+      <path d="M-4 0H4 M0 -4V4" stroke="#147d83" stroke-width=".6"/>
+      <text class="label" x="-8" y="-5" text-anchor="end">M</text>
+    </g>
+    <g transform="translate(18.333333333333336 216.66666666666666)">
+      <circle class="mounting-hole" r="2.598425196850394" fill="#fafcf9" stroke="#225a58">
+        <title>R, 13.97 mm from left, 165.1 mm from rear</title>
+      </circle>
+      <path d="M-4 0H4 M0 -4V4" stroke="#147d83" stroke-width=".6"/>
+      <text class="label" x="8" y="-5" text-anchor="start">R</text>
+    </g>
+    <g transform="translate(45.0 216.66666666666666)">
+      <circle class="mounting-hole" r="2.598425196850394" fill="#fafcf9" stroke="#225a58">
+        <title>S, 34.29 mm from left, 165.1 mm from rear</title>
+      </circle>
+      <path d="M-4 0H4 M0 -4V4" stroke="#147d83" stroke-width=".6"/>
+      <text class="label" x="8" y="-5" text-anchor="start">S</text>
+    </g>
+    
+  </g>
+  <text class="label" x="472" y="121">MOUNTING CENTRES</text>
+  <text class="table" x="472" y="147">9 × Ø3.96 mm through</text>
+  <text class="table" x="472" y="168">Typical PCB thickness 1.57 mm</text>
+  <path d="M472 183H730 M472 218H730" class="rule"/>
+  <g class="table">
+    <text x="479" y="208" font-weight="bold">Hole</text>
+    <text x="622" y="208" text-anchor="end" font-weight="bold">X from left</text>
+    <text x="723" y="208" text-anchor="end" font-weight="bold">Y from rear</text>
+    <text x="479" y="238">B</text>
+    <text x="622" y="238" text-anchor="end">34.29</text>
+    <text x="723" y="238" text-anchor="end">10.16</text>
+    <text x="479" y="261">C</text>
+    <text x="622" y="261" text-anchor="end">80.01</text>
+    <text x="723" y="261" text-anchor="end">10.16</text>
+    <text x="479" y="284">F</text>
+    <text x="622" y="284" text-anchor="end">237.49</text>
+    <text x="723" y="284" text-anchor="end">33.02</text>
+    <text x="479" y="307">H</text>
+    <text x="622" y="307" text-anchor="end">80.01</text>
+    <text x="723" y="307" text-anchor="end">165.10</text>
+    <text x="479" y="330">J</text>
+    <text x="622" y="330" text-anchor="end">237.49</text>
+    <text x="723" y="330" text-anchor="end">165.10</text>
+    <text x="479" y="353">L</text>
+    <text x="622" y="353" text-anchor="end">80.01</text>
+    <text x="723" y="353" text-anchor="end">237.49</text>
+    <text x="479" y="376">M</text>
+    <text x="622" y="376" text-anchor="end">237.49</text>
+    <text x="723" y="376" text-anchor="end">237.49</text>
+    <text x="479" y="399">R</text>
+    <text x="622" y="399" text-anchor="end">13.97</text>
+    <text x="723" y="399" text-anchor="end">165.10</text>
+    <text x="479" y="422">S</text>
+    <text x="622" y="422" text-anchor="end">34.29</text>
+    <text x="723" y="422" text-anchor="end">165.10</text>
+    
+  </g>
+  <text x="30" y="504" font-size="12">Top view. Dimensions in mm. Match standoffs to the holes present on the actual PCB.</text>
+</svg>

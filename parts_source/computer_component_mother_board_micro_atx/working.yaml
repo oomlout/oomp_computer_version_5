@@ -1,7 +1,60 @@
 device_type: mother_board
+display_name: MicroATX motherboard
 family: component
 manufacturer: ''
+mother_board_dimensions: &id001
+  depth_mm: 243.84
+  hole_diameter_mm: 3.96
+  mounts:
+  - label: B
+    x_from_left_mm: 34.29
+    y_from_rear_mm: 10.16
+  - label: C
+    x_from_left_mm: 80.01
+    y_from_rear_mm: 10.16
+  - label: F
+    x_from_left_mm: 237.49
+    y_from_rear_mm: 33.02
+  - label: H
+    x_from_left_mm: 80.01
+    y_from_rear_mm: 165.1
+  - label: J
+    x_from_left_mm: 237.49
+    y_from_rear_mm: 165.1
+  - label: L
+    x_from_left_mm: 80.01
+    y_from_rear_mm: 237.49
+  - label: M
+    x_from_left_mm: 237.49
+    y_from_rear_mm: 237.49
+  - label: R
+    x_from_left_mm: 13.97
+    y_from_rear_mm: 165.1
+  - label: S
+    x_from_left_mm: 34.29
+    y_from_rear_mm: 165.1
+  thickness_mm: 1.57
+  width_mm: 243.84
+oobb_details:
+  mother_board_dimensions: *id001
+  oobb_type: computer_mother_board
+  overhang: true
+  resolution: 128
+  run_scad: true
+  run_solidcraft: false
+oobb_type: computer_mother_board
 part_number: ''
+research_notes:
+- Figure 3 gives a 9.600-inch square outline and nine chassis mounting centres. Dimensions
+  are recorded in millimetres from the left and rear PCB edges in the top view.
+- The 1.57 mm PCB thickness is the typical value assumed by the specification. The
+  model represents the bare PCB and its mounting holes.
+- The drawing shows all nine chassis mounting positions. Use standoffs only where
+  the actual PCB has matching holes. Full-width boards require R and may also have
+  S, while narrower boards require S of those two locations.
+source_checked: '2026-12-10'
+sources:
+  microATX Motherboard Interface Specification v1.2, Figures 2 and 3: https://xdevs.com/doc/_PC_HW/Form_factors/matxspe1.2.pdf#page=12
 taxonomy_1: computer
 taxonomy_10: ''
 taxonomy_11: ''
@@ -17,4 +70,5 @@ taxonomy_6: ''
 taxonomy_7: ''
 taxonomy_8: ''
 taxonomy_9: ''
+variant: Generic full-size MicroATX PCB
 variant_slug_1: micro_atx

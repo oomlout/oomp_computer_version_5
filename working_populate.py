@@ -56,6 +56,8 @@ def get_options(**kwargs):
 
         if option.get("fan_dimensions"):
             set_fan_details(option=option, part_id=part_id, **kwargs)
+        elif option.get("mother_board_dimensions"):
+            set_mother_board_details(option=option, part_id=part_id, **kwargs)
         elif option.get("envelope"):
             set_envelope_details(option=option, part_id=part_id)
 
@@ -84,6 +86,31 @@ def set_fan_details(**kwargs):
         "run_scad": option.get("run_scad", True),
         # The native Boolean join of the shroud and impeller is unstable
         # across the catalogue sizes. OpenSCAD builds the complete model.
+        "run_solidcraft": option.get("run_solidcraft", False),
+    }
+
+
+def set_mother_board_details(**kwargs):
+    option = kwargs["option"]
+    part_id = kwargs["part_id"]
+    dimensions = option["mother_board_dimensions"]
+    resolution = kwargs.get("resolution", 128)
+    width = dimensions["width_mm"]
+    depth = dimensions["depth_mm"]
+    radius = dimensions["hole_diameter_mm"] / 2
+    mounts = dimensions["mounts"]
+    labels = {mount["label"] for mount in mounts}
+    if (dimensions["thickness_mm"] <= 0 or radius <= 0 or not labels or len(labels) != len(mounts)
+            or not all(radius < mount["x_from_left_mm"] < width - radius
+                       and radius < mount["y_from_rear_mm"] < depth - radius for mount in mounts)):
+        raise ValueError(f"Invalid motherboard dimensions or mounting locations for {part_id}")
+    option["oobb_type"] = "computer_mother_board"
+    option["oobb_details"] = {
+        "oobb_type": "computer_mother_board",
+        "mother_board_dimensions": dimensions,
+        "resolution": resolution,
+        "overhang": True,
+        "run_scad": option.get("run_scad", True),
         "run_solidcraft": option.get("run_solidcraft", False),
     }
 

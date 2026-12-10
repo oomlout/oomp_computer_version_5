@@ -36,6 +36,51 @@ def fan_option(**kwargs):
     }
 
 
+def micro_atx_mother_board(**kwargs):
+    family = kwargs.get("family", "component")
+    width_mm = kwargs.get("width_mm", 243.84)
+    depth_mm = kwargs.get("depth_mm", 243.84)
+    thickness_mm = kwargs.get("thickness_mm", 1.57)
+    hole_diameter_mm = kwargs.get("hole_diameter_mm", 3.96)
+    source_url = kwargs.get("source_url", "https://xdevs.com/doc/_PC_HW/Form_factors/matxspe1.2.pdf#page=12")
+    source_checked = kwargs.get("source_checked", "2026-12-10")
+    # Figure 3 uses hole B as its datum. Convert to left and rear board edges
+    # using the 34.29 mm and 10.16 mm offsets shown in the same drawing.
+    ddict_mounts = []
+    ddict_mounts.append({"label": "B", "x_from_left_mm": 34.29, "y_from_rear_mm": 10.16})
+    ddict_mounts.append({"label": "C", "x_from_left_mm": 80.01, "y_from_rear_mm": 10.16})
+    ddict_mounts.append({"label": "F", "x_from_left_mm": 237.49, "y_from_rear_mm": 33.02})
+    ddict_mounts.append({"label": "H", "x_from_left_mm": 80.01, "y_from_rear_mm": 165.10})
+    ddict_mounts.append({"label": "J", "x_from_left_mm": 237.49, "y_from_rear_mm": 165.10})
+    ddict_mounts.append({"label": "L", "x_from_left_mm": 80.01, "y_from_rear_mm": 237.49})
+    ddict_mounts.append({"label": "M", "x_from_left_mm": 237.49, "y_from_rear_mm": 237.49})
+    ddict_mounts.append({"label": "R", "x_from_left_mm": 13.97, "y_from_rear_mm": 165.10})
+    ddict_mounts.append({"label": "S", "x_from_left_mm": 34.29, "y_from_rear_mm": 165.10})
+    return {
+        "family": family,
+        "device_type": "mother_board",
+        "variant_slug_1": "micro_atx",
+        "manufacturer": "",
+        "part_number": "",
+        "display_name": "MicroATX motherboard",
+        "variant": "Generic full-size MicroATX PCB",
+        "mother_board_dimensions": {
+            "width_mm": width_mm,
+            "depth_mm": depth_mm,
+            "thickness_mm": thickness_mm,
+            "hole_diameter_mm": hole_diameter_mm,
+            "mounts": ddict_mounts,
+        },
+        "source_checked": source_checked,
+        "sources": {"microATX Motherboard Interface Specification v1.2, Figures 2 and 3": source_url},
+        "research_notes": [
+            "Figure 3 gives a 9.600-inch square outline and nine chassis mounting centres. Dimensions are recorded in millimetres from the left and rear PCB edges in the top view.",
+            "The 1.57 mm PCB thickness is the typical value assumed by the specification. The model represents the bare PCB and its mounting holes.",
+            "The drawing shows all nine chassis mounting positions. Use standoffs only where the actual PCB has matching holes. Full-width boards require R and may also have S, while narrower boards require S of those two locations.",
+        ],
+    }
+
+
 def main(**kwargs):
     family = kwargs.get("component_family", "component")
     ddict_parts = []
@@ -137,12 +182,6 @@ def main(**kwargs):
         option["part_number"] = ""
         ddict_parts.append(copy.deepcopy(option))
 
-        option = {}
-        option["family"] = family
-        option["device_type"] = "mother_board"
-        option["variant_slug_1"] = "micro_atx"
-        option["manufacturer"] = ""
-        option["part_number"] = ""
-        ddict_parts.append(copy.deepcopy(option))
+        ddict_parts.append(micro_atx_mother_board(family=family))
 
     return ddict_parts

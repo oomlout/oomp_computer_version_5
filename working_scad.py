@@ -89,6 +89,24 @@ def get_computer_fan(thing, **kwargs):
     working_fan.draw(thing, oobb=oobb, **kwargs)
 
 
+def get_computer_mother_board(thing, **kwargs):
+    dimensions = kwargs["mother_board_dimensions"]
+    pos = kwargs.get("pos", [0, 0, 0])
+    overhang = kwargs.get("overhang", True)
+    overlap = kwargs.get("cut_overlap_mm", 0.1)
+    width = dimensions["width_mm"]
+    depth = dimensions["depth_mm"]
+    thickness = dimensions["thickness_mm"]
+    radius = dimensions["hole_diameter_mm"] / 2
+    oobb.append_full(thing, type="p", shape="oobb_cube", size=[width, depth, thickness],
+                     pos=list(pos), zz="bottom", overhang=overhang)
+    for mount in dimensions["mounts"]:
+        x = pos[0] + mount["x_from_left_mm"] - width / 2
+        y = pos[1] + depth / 2 - mount["y_from_rear_mm"]
+        oobb.append_full(thing, type="n", shape="oobb_hole", radius=radius, depth=thickness + 2 * overlap,
+                         pos=[x, y, pos[2] - overlap], overhang=overhang)
+
+
 def get_device_envelope(thing, **kwargs):
     """Nominal housing for clearance studies, centred in XY with its base at Z=0."""
     envelope = kwargs["envelope"]
