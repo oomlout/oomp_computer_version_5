@@ -19,6 +19,11 @@
           "depth_mm": 94,
           "height_mm": 27,
           "shape": "rectangular",
+          "source_inches": {
+            "depth": "3.7",
+            "height": "1.1",
+            "width": "4.0"
+          },
           "width_mm": 101
         },
         "filter": "",
@@ -55,6 +60,11 @@
         "depth_mm": 94,
         "height_mm": 27,
         "shape": "rectangular",
+        "source_inches": {
+          "depth": "3.7",
+          "height": "1.1",
+          "width": "4.0"
+        },
         "width_mm": 101
       },
       "filter": "",
@@ -85,7 +95,7 @@
     }
   ],
   "components_string": [
-    "{'envelope': {'depth_mm': 94, 'height_mm': 27, 'shape': 'rectangular', 'width_mm': 101}, 'filter': '', 'modes': ['3dpr'], 'navigation': False, 'oobb_name': 'device_envelope', 'oomp_mode': 'project', 'oomp_run': True, 'overwrite': True, 'resolution': 128, 'typ': 'all', 'mode': '3dpr', 'type': 'positive', 'pos': [0, 0, 0], 'zz': 'bottom', 'shape': 'oobb_cube', 'size': [101, 94, 27]}"
+    "{'envelope': {'depth_mm': 94, 'height_mm': 27, 'shape': 'rectangular', 'source_inches': {'depth': '3.7', 'height': '1.1', 'width': '4.0'}, 'width_mm': 101}, 'filter': '', 'modes': ['3dpr'], 'navigation': False, 'oobb_name': 'device_envelope', 'oomp_mode': 'project', 'oomp_run': True, 'overwrite': True, 'resolution': 128, 'typ': 'all', 'mode': '3dpr', 'type': 'positive', 'pos': [0, 0, 0], 'zz': 'bottom', 'shape': 'oobb_cube', 'size': [101, 94, 27]}"
   ],
   "assets": {
     "datasheet.pdf": {
@@ -145,6 +155,11 @@
     "depth_mm": 94,
     "height_mm": 27,
     "shape": "rectangular",
+    "source_inches": {
+      "depth": "3.7",
+      "height": "1.1",
+      "width": "4.0"
+    },
     "width_mm": 101
   },
   "family": "network",
@@ -162,6 +177,11 @@
       "depth_mm": 94,
       "height_mm": 27,
       "shape": "rectangular",
+      "source_inches": {
+        "depth": "3.7",
+        "height": "1.1",
+        "width": "4.0"
+      },
       "width_mm": 101
     },
     "filter": "",
@@ -200,6 +220,11 @@
       "depth_mm": 94,
       "height_mm": 27,
       "shape": "rectangular",
+      "source_inches": {
+        "depth": "3.7",
+        "height": "1.1",
+        "width": "4.0"
+      },
       "width_mm": 101
     },
     "oobb_name": "device_envelope",
@@ -216,6 +241,7 @@
   "research_notes": [
     "The catalogue key covers the GS105. The dimensions and power data describe hardware revision v5. Read the underside revision label before using the model for fit.",
     "The joint installation guide explicitly labels width, depth and height as 101, 94 and 27 mm. The family datasheet lists 94 x 100 x 27 mm without axis labels. The model follows the installation guide.",
+    "The same installation guide lists the housing as 4.0 \u00d7 3.7 \u00d7 1.1 in. These are the manufacturer's rounded inch dimensions.",
     "Port centres, rear power-jack clearance and wall-mount slots need measurement on the unit."
   ],
   "source_checked": "2026-11-19",
@@ -390,6 +416,11 @@
       "depth_mm": 94,
       "height_mm": 27,
       "shape": "rectangular",
+      "source_inches": {
+        "depth": "3.7",
+        "height": "1.1",
+        "width": "4.0"
+      },
       "width_mm": 101
     },
     "family": "network",
@@ -408,6 +439,11 @@
         "depth_mm": 94,
         "height_mm": 27,
         "shape": "rectangular",
+        "source_inches": {
+          "depth": "3.7",
+          "height": "1.1",
+          "width": "4.0"
+        },
         "width_mm": 101
       },
       "filter": "",
@@ -446,6 +482,11 @@
         "depth_mm": 94,
         "height_mm": 27,
         "shape": "rectangular",
+        "source_inches": {
+          "depth": "3.7",
+          "height": "1.1",
+          "width": "4.0"
+        },
         "width_mm": 101
       },
       "oobb_name": "device_envelope",
@@ -462,6 +503,7 @@
     "research_notes": [
       "The catalogue key covers the GS105. The dimensions and power data describe hardware revision v5. Read the underside revision label before using the model for fit.",
       "The joint installation guide explicitly labels width, depth and height as 101, 94 and 27 mm. The family datasheet lists 94 x 100 x 27 mm without axis labels. The model follows the installation guide.",
+      "The same installation guide lists the housing as 4.0 \u00d7 3.7 \u00d7 1.1 in. These are the manufacturer's rounded inch dimensions.",
       "Port centres, rear power-jack clearance and wall-mount slots need measurement on the unit."
     ],
     "source_checked": "2026-11-19",
@@ -584,6 +626,11 @@
       "depth_mm": 94,
       "height_mm": 27,
       "shape": "rectangular",
+      "source_inches": {
+        "depth": "3.7",
+        "height": "1.1",
+        "width": "4.0"
+      },
       "width_mm": 101
     },
     "filter": "",
@@ -610,6 +657,11 @@
           "depth_mm": 94,
           "height_mm": 27,
           "shape": "rectangular",
+          "source_inches": {
+            "depth": "3.7",
+            "height": "1.1",
+            "width": "4.0"
+          },
           "width_mm": 101
         },
         "filter": "",
@@ -669,7 +721,7 @@
   },
   "builder": {
     "path": "C:\\gh\\oomp_computer_version_5\\working_scad.py",
-    "sha256": "1d6ff81557f00d1c8449377461fbf2026b539c355325695b2e37c2dae97c9926",
+    "sha256": "94c6c15b941fea19c616ea487ca4f38eff5108f3a56f8460d428f8bf3407368b",
     "function": "get_device_envelope",
     "api": "solidcraft",
     "recipe_source": "working_scad"

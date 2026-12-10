@@ -28,6 +28,8 @@ RAVPower black RP-UC07 product photograph.
 
 [![Dimensioned drawing of RAVPower RP-UC07](working_svg.png)](working_svg.svg)
 
+[Printable dimension drawing (PDF)](working_svg.pdf) · [Editable drawing (SVG)](working_svg.svg)
+
 [Part metadata](working.yaml) · [Populate output](../../parts_source/computer_charge_usb_4_port_usb_a_ravpower_rp_uc07/working.yaml)
 
 <details>

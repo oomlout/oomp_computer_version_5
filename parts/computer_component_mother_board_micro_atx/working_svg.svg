@@ -8,7 +8,7 @@
   </defs>
   <style>
     text { font-family: Arial, sans-serif; fill: #183339 }
-    .measure, .table { font-variant-numeric: tabular-nums; font-size: 14px }
+    .measure, .table { font-size: 14px }
     .label { font-weight: bold; font-size: 12px; letter-spacing: 1px }
     .extension, .dimension { fill: none; stroke: #147d83; stroke-width: 1.1 }
     .dimension { marker-start: url(#arrow); marker-end: url(#arrow) }
@@ -22,8 +22,8 @@
     <rect width="320.0" height="320.0" fill="#e1f0ec" stroke="#225a58" stroke-width="1.5"/>
     <path class="extension" d="M0 -3V-30 M320.0 -3V-30 M-3 0H-36 M-3 320.0H-36"/>
     <path class="dimension" d="M0 -28H320.0 M-34 0V320.0"/>
-    <text class="measure" x="160.0" y="-34" text-anchor="middle">243.84</text>
-    <text class="measure" transform="translate(-40 160.0) rotate(-90)" text-anchor="middle">243.84</text>
+    <text class="measure" x="160.0" y="-34" text-anchor="middle">243.84 mm (9.6 in)</text>
+    <text class="measure" transform="translate(-40 160.0) rotate(-90)" text-anchor="middle">243.84 mm (9.6 in)</text>
     <text class="label" x="160.0" y="-9" text-anchor="middle">REAR I/O EDGE</text>
     <g transform="translate(45.0 13.333333333333334)">
       <circle class="mounting-hole" r="2.598425196850394" fill="#fafcf9" stroke="#225a58">
@@ -88,44 +88,65 @@
       <path d="M-4 0H4 M0 -4V4" stroke="#147d83" stroke-width=".6"/>
       <text class="label" x="8" y="-5" text-anchor="start">S</text>
     </g>
-    
-  </g>
+    </g>
   <text class="label" x="472" y="121">MOUNTING CENTRES</text>
   <text class="table" x="472" y="147">9 × Ø3.96 mm through</text>
   <text class="table" x="472" y="168">Typical PCB thickness 1.57 mm</text>
-  <path d="M472 183H730 M472 218H730" class="rule"/>
+  <path d="M472 180H730 M472 225H730" class="rule"/>
   <g class="table">
-    <text x="479" y="208" font-weight="bold">Hole</text>
-    <text x="622" y="208" text-anchor="end" font-weight="bold">X from left</text>
-    <text x="723" y="208" text-anchor="end" font-weight="bold">Y from rear</text>
-    <text x="479" y="238">B</text>
-    <text x="622" y="238" text-anchor="end">34.29</text>
-    <text x="723" y="238" text-anchor="end">10.16</text>
-    <text x="479" y="261">C</text>
-    <text x="622" y="261" text-anchor="end">80.01</text>
-    <text x="723" y="261" text-anchor="end">10.16</text>
-    <text x="479" y="284">F</text>
-    <text x="622" y="284" text-anchor="end">237.49</text>
-    <text x="723" y="284" text-anchor="end">33.02</text>
-    <text x="479" y="307">H</text>
-    <text x="622" y="307" text-anchor="end">80.01</text>
-    <text x="723" y="307" text-anchor="end">165.10</text>
-    <text x="479" y="330">J</text>
-    <text x="622" y="330" text-anchor="end">237.49</text>
-    <text x="723" y="330" text-anchor="end">165.10</text>
-    <text x="479" y="353">L</text>
-    <text x="622" y="353" text-anchor="end">80.01</text>
-    <text x="723" y="353" text-anchor="end">237.49</text>
-    <text x="479" y="376">M</text>
-    <text x="622" y="376" text-anchor="end">237.49</text>
-    <text x="723" y="376" text-anchor="end">237.49</text>
-    <text x="479" y="399">R</text>
-    <text x="622" y="399" text-anchor="end">13.97</text>
-    <text x="723" y="399" text-anchor="end">165.10</text>
-    <text x="479" y="422">S</text>
-    <text x="622" y="422" text-anchor="end">34.29</text>
-    <text x="723" y="422" text-anchor="end">165.10</text>
+    <text x="475" y="217" font-weight="bold">Hole</text>
+    <text x="568" y="198" text-anchor="middle" font-weight="bold">X from left</text>
+    <text x="679" y="198" text-anchor="middle" font-weight="bold">Y from rear</text>
+    <text x="565" y="217" text-anchor="end">mm</text>
+    <text x="610" y="217" text-anchor="end">in</text>
+    <text x="679" y="217" text-anchor="end">mm</text>
+    <text x="725" y="217" text-anchor="end">in</text>
+    <text x="475" y="245">B</text>
+    <text x="565" y="245" text-anchor="end">34.29</text>
+    <text x="610" y="245" text-anchor="end">1.35</text>
+    <text x="679" y="245" text-anchor="end">10.16</text>
+    <text x="725" y="245" text-anchor="end">0.4</text>
+    <text x="475" y="268">C</text>
+    <text x="565" y="268" text-anchor="end">80.01</text>
+    <text x="610" y="268" text-anchor="end">3.15</text>
+    <text x="679" y="268" text-anchor="end">10.16</text>
+    <text x="725" y="268" text-anchor="end">0.4</text>
+    <text x="475" y="291">F</text>
+    <text x="565" y="291" text-anchor="end">237.49</text>
+    <text x="610" y="291" text-anchor="end">9.35</text>
+    <text x="679" y="291" text-anchor="end">33.02</text>
+    <text x="725" y="291" text-anchor="end">1.3</text>
+    <text x="475" y="314">H</text>
+    <text x="565" y="314" text-anchor="end">80.01</text>
+    <text x="610" y="314" text-anchor="end">3.15</text>
+    <text x="679" y="314" text-anchor="end">165.10</text>
+    <text x="725" y="314" text-anchor="end">6.5</text>
+    <text x="475" y="337">J</text>
+    <text x="565" y="337" text-anchor="end">237.49</text>
+    <text x="610" y="337" text-anchor="end">9.35</text>
+    <text x="679" y="337" text-anchor="end">165.10</text>
+    <text x="725" y="337" text-anchor="end">6.5</text>
+    <text x="475" y="360">L</text>
+    <text x="565" y="360" text-anchor="end">80.01</text>
+    <text x="610" y="360" text-anchor="end">3.15</text>
+    <text x="679" y="360" text-anchor="end">237.49</text>
+    <text x="725" y="360" text-anchor="end">9.35</text>
+    <text x="475" y="383">M</text>
+    <text x="565" y="383" text-anchor="end">237.49</text>
+    <text x="610" y="383" text-anchor="end">9.35</text>
+    <text x="679" y="383" text-anchor="end">237.49</text>
+    <text x="725" y="383" text-anchor="end">9.35</text>
+    <text x="475" y="406">R</text>
+    <text x="565" y="406" text-anchor="end">13.97</text>
+    <text x="610" y="406" text-anchor="end">0.55</text>
+    <text x="679" y="406" text-anchor="end">165.10</text>
+    <text x="725" y="406" text-anchor="end">6.5</text>
+    <text x="475" y="429">S</text>
+    <text x="565" y="429" text-anchor="end">34.29</text>
+    <text x="610" y="429" text-anchor="end">1.35</text>
+    <text x="679" y="429" text-anchor="end">165.10</text>
+    <text x="725" y="429" text-anchor="end">6.5</text>
     
   </g>
-  <text x="30" y="504" font-size="12">Top view. Dimensions in mm. Match standoffs to the holes present on the actual PCB.</text>
+  <text x="30" y="504" font-size="12">Top view. Match standoffs to the holes present on the actual PCB.</text>
 </svg>

@@ -36,18 +36,22 @@ Generic {{ r.title | lower | cell }} inventory record. This entry identifies the
 | Interfaces | {{ p.interface.count }} × {{ p.interface.connector | cell }} · {{ p.interface.function | cell }} |
 {% endif %}
 {% if p.envelope %}
-| Housing (W × D × H) | {{ p.envelope.width_mm }} × {{ p.envelope.depth_mm }} × {{ p.envelope.height_mm }} mm |
+{% if p.envelope.source_inches %}
+| Housing (W × D × H) | {% for axis in ['width', 'depth', 'height'] %}{{ ' × ' if not loop.first }}{{ p.envelope | housing_dimension(axis) }}{% endfor %} |
+{% else %}
+| Housing (W × D × H) | {{ dimensions(p.envelope.width_mm, p.envelope.depth_mm, p.envelope.height_mm) }} |
+{% endif %}
 {% endif %}
 {% if p.fan_dimensions %}
 {% set fan = p.fan_dimensions %}
-| Bare frame | {{ fan.size_mm }} × {{ fan.size_mm }} × {{ fan.thickness_mm }} mm |
-| Mounting hole centres | {{ fan.hole_pitch_mm }} × {{ fan.hole_pitch_mm }} mm |
-| Mounting holes | 4 × Ø{{ fan.hole_diameter_mm }} mm |
+| Bare frame | {{ dimensions(fan.size_mm, fan.size_mm, fan.thickness_mm) }} |
+| Mounting hole centres | {{ dimensions(fan.hole_pitch_mm, fan.hole_pitch_mm) }} |
+| Mounting holes | 4 × Ø{{ fan.hole_diameter_mm | dimension(' mm') }} |
 {% endif %}
 {% if p.mother_board_dimensions %}
 {% set board = p.mother_board_dimensions %}
-| Bare PCB (W × D × H) | {{ board.width_mm }} × {{ board.depth_mm }} × {{ board.thickness_mm }} mm |
-| Mounting holes | {{ board.mounts | length }} × Ø{{ board.hole_diameter_mm }} mm |
+| Bare PCB (W × D × H) | {{ dimensions(board.width_mm, board.depth_mm, board.thickness_mm) }} |
+| Mounting holes | {{ board.mounts | length }} × Ø{{ board.hole_diameter_mm | dimension(' mm') }} |
 {% endif %}
 {% for key, value in p.get('specifications', {}).items() %}
 | {{ key | cell }} | {{ value | cell }} |
@@ -56,6 +60,10 @@ Generic {{ r.title | lower | cell }} inventory record. This entry identifies the
 {% if 'working_svg.svg' in files %}
 [![Dimensioned drawing of {{ r.title | cell }}]({{ 'working_svg.png' if 'working_svg.png' in files else 'working_svg.svg' }})](working_svg.svg)
 
+{% if 'working_svg.pdf' in files %}
+[Printable dimension drawing (PDF)](working_svg.pdf) · [Editable drawing (SVG)](working_svg.svg)
+
+{% endif %}
 {% endif %}
 [Part metadata](working.yaml) · [Populate output](../../parts_source/{{ p.id }}/working.yaml)
 

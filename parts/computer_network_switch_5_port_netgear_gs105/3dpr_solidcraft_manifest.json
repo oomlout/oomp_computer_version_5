@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "attempt_id": "31e4e389944d",
+  "attempt_id": "e7110e58fed5",
   "part_id": "computer_network_switch_5_port_netgear_gs105",
   "backend": "solidcraft",
   "mode": "3dpr",
@@ -8,15 +8,15 @@
   "execution_outcome": "known_success",
   "artifacts": [
     {
-      "path": "C:\\gh\\oomp_computer_version_5\\build\\solidcraft\\runs\\attempts\\31e4e389944d\\generated.solidcraft",
-      "sha256": "bba7bd9ea2456d1575426340b3e1a53d49dce76bd99058d2bfe18b31de2b85e0",
+      "path": "C:\\gh\\oomp_computer_version_5\\build\\solidcraft\\runs\\attempts\\e7110e58fed5\\generated.solidcraft",
+      "sha256": "c2e69ee928b1b5665167465c62a38f8d34771c1c1d6d557f44a0405f1fef6dd4",
       "format": "solidcraft",
       "units": "mm",
       "mode": "3dpr",
       "verification": "not requested; command success and native structural health checked"
     },
     {
-      "path": "C:\\gh\\oomp_computer_version_5\\build\\solidcraft\\runs\\attempts\\31e4e389944d\\generated.step",
+      "path": "C:\\gh\\oomp_computer_version_5\\build\\solidcraft\\runs\\attempts\\e7110e58fed5\\generated.step",
       "sha256": "4e986b12b553f7c24f76873d17fe6fd0b033c64c909d8f079a9934aa57295e1b",
       "format": "step",
       "units": "mm",
@@ -24,7 +24,7 @@
       "verification": "not requested; command success and native structural health checked"
     },
     {
-      "path": "C:\\gh\\oomp_computer_version_5\\build\\solidcraft\\runs\\attempts\\31e4e389944d\\generated.stl",
+      "path": "C:\\gh\\oomp_computer_version_5\\build\\solidcraft\\runs\\attempts\\e7110e58fed5\\generated.stl",
       "sha256": "e82c9e138cc9661b6594e8aeccb895fc6bf42757e45b8aa31795f93c5a38df5d",
       "format": "stl",
       "units": "mm",
@@ -37,7 +37,7 @@
   "provenance": {
     "source_state": {},
     "input_path": "C:\\gh\\oomp_computer_version_5\\parts\\computer_network_switch_5_port_netgear_gs105\\working.yaml",
-    "input_sha256": "3c9aeafbb6a16381a8d1aeed0ae62a5a81116a50315c81fb45df3d08c6b2489c",
+    "input_sha256": "c2289b1aaaa3608d4edbdddb8e8a703f80070b49e59426f4749c7a0250a4a2b3",
     "units": "mm",
     "catalog": {
       "sha256": "60b36175bf8c5648d449ffa3d575b472a4444980a3f8a14275f65075b1859137",
@@ -51,7 +51,7 @@
     },
     "builder": {
       "path": "C:\\gh\\oomp_computer_version_5\\working_scad.py",
-      "sha256": "1d6ff81557f00d1c8449377461fbf2026b539c355325695b2e37c2dae97c9926",
+      "sha256": "94c6c15b941fea19c616ea487ca4f38eff5108f3a56f8460d428f8bf3407368b",
       "function": "get_device_envelope",
       "api": "solidcraft",
       "recipe_source": "working_scad"
@@ -384,12 +384,12 @@
     "status": "not_requested"
   },
   "reference_scad": "not_requested",
-  "build_key": "a61fd6caf32bcca4c9575ea56ce42a2594ec8c269ca02fb13487a5cf9c029c32",
-  "manifest": "C:\\gh\\oomp_computer_version_5\\build\\solidcraft\\runs\\attempts\\31e4e389944d\\build_manifest.json",
+  "build_key": "dd4f82c2613ce10ab3dfc919ff628d2ea707e0f4148de8c1ddf5a746d554fd15",
+  "manifest": "C:\\gh\\oomp_computer_version_5\\build\\solidcraft\\runs\\attempts\\e7110e58fed5\\build_manifest.json",
   "published_files": [
     {
       "file": "3dpr.solidcraft",
-      "sha256": "bba7bd9ea2456d1575426340b3e1a53d49dce76bd99058d2bfe18b31de2b85e0"
+      "sha256": "c2e69ee928b1b5665167465c62a38f8d34771c1c1d6d557f44a0405f1fef6dd4"
     },
     {
       "file": "3dpr.step",
@@ -409,7 +409,7 @@
     },
     {
       "file": "3dpr_solidcraft_definition.json",
-      "sha256": "b1acc38c0bef6e1ae5f61e691f3307d8e14c8af093311a52cdb3e9c5d4cc9401"
+      "sha256": "7f0e2933f9c2470831b0dec19242c7a82e66309070b292a6b30fb886d4f93d2e"
     },
     {
       "file": "3dpr_solidcraft_structure.json",

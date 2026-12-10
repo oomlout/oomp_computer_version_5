@@ -6,12 +6,12 @@
 {% macro horizontal(x1, x2, source_y, y, label) -%}
   <path class="extension" d="M{{ x1 }} {{ source_y }}V{{ y }} M{{ x2 }} {{ source_y }}V{{ y }}"/>
   <path class="dimension" d="M{{ x1 }} {{ y }}H{{ x2 }}"/>
-  <text class="measure" x="{{ (x1 + x2)/2 }}" y="{{ y - 6 }}">{{ label }}</text>
+  <text class="measure" x="{{ (x1 + x2)/2 }}" y="{{ y - 6 }}">{{ label | dimension }}</text>
 {%- endmacro -%}
 {% macro vertical(y1, y2, source_x, x, label) -%}
   <path class="extension" d="M{{ source_x }} {{ y1 }}H{{ x }} M{{ source_x }} {{ y2 }}H{{ x }}"/>
   <path class="dimension" d="M{{ x }} {{ y1 }}V{{ y2 }}"/>
-  <text class="measure" transform="translate({{ x - 6 }} {{ (y1 + y2)/2 }}) rotate(-90)">{{ label }}</text>
+  <text class="measure" transform="translate({{ x - 6 }} {{ (y1 + y2)/2 }}) rotate(-90)">{{ label | dimension }}</text>
 {%- endmacro -%}
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 454" width="760" height="454" role="img" aria-labelledby="title desc">
   <title id="title">{{ part.display_name }} mounting dimensions</title>
@@ -57,7 +57,7 @@
   {{ horizontal(215 - pitch, 215 + pitch, 223 + pitch + along + 3, 361, fan.hole_pitch_mm) }}
   {{ vertical(223 - pitch, 223 + pitch, 215 + pitch + along + 3, 367, fan.hole_pitch_mm) }}
   <path class="leader" d="M503 106H390L{{ 215 + pitch + along * 0.7 }} {{ 223 - pitch - along * 0.7 }}"/>
-  <text x="502" y="101" font-size="14" text-anchor="end">4 × Ø{{ fan.hole_diameter_mm }}</text>
+  <text x="502" y="101" font-size="14" text-anchor="end">4 × Ø{{ fan.hole_diameter_mm | dimension }}</text>
   <text x="215" y="392" class="view" text-anchor="middle">FRONT</text>
   <g transform="translate(566 223)">
     <rect class="body" x="-104" y="{{ -depth/2 }}" width="208" height="{{ depth }}"/>

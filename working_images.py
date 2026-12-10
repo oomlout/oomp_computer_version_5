@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -20,6 +21,10 @@ def main(**kwargs):
     cache = root / "build" / "documentation-images"
     inkscape = kwargs.get("inkscape") or shutil.which("inkscape.com") or "inkscape"
     thumbnail_size = kwargs.get("thumbnail_size", 480)
+    export_env = os.environ.copy()
+    # Cairo treats a zero epoch as the current time. A fixed positive epoch
+    # keeps repeated exports of the same page byte-for-byte reproducible.
+    export_env.setdefault("SOURCE_DATE_EPOCH", "946684800")
 
     folders = [path.parent for path in sorted(parts_root.glob("*/working.yaml"))
                if part_filter in path.parent.name]
@@ -60,6 +65,12 @@ def main(**kwargs):
         for stem in ("working_svg", "label_oomp"):
             source = folder / f"{stem}.svg"
             if source.is_file():
+                if stem == "working_svg":
+                    with TemporaryDirectory(dir=folder) as staging:
+                        pdf = Path(staging) / "working_svg.pdf"
+                        subprocess.run([inkscape, str(source), "--export-area-page", f"--export-filename={pdf}"],
+                                       check=True, env=export_env)
+                        pdf.replace(folder / pdf.name)
                 target = folder / f"{stem}.png"
                 subprocess.run([inkscape, str(source), "--export-width=1200", "--export-background=white",
                                 "--export-background-opacity=1", f"--export-filename={target}"], check=True)

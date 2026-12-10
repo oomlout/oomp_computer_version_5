@@ -11,7 +11,7 @@ Nominal CAD model, angled and top views. [Open the 120 mm square case fan record
 
 ## Details
 
-Each record carries its full OOMP ID. Dimensioned records include drawings and downloadable models. The network and charging records also link the original manufacturer documents or images.
+Each record carries its full OOMP ID. Dimensioned records include a printable PDF, an editable SVG and downloadable models. The network and charging records also link the original manufacturer documents or images.
 
 [OOMP base directory](https://github.com/oomlout/oomlout_oomp_version_5) · [Generator and maintenance guide](README_GENERATOR.md)
 

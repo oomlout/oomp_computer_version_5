@@ -31,7 +31,7 @@
     <rect class="body" x="-82.0" y="-14.965" width="164.0" height="29.93"/>
     <g transform="translate(95.0 0)">
       <path class="dim" d="M-4 -14.965h8m-4 0v29.93m-4 0h8"/>
-      <text x="9" y="5" font-size="15">36.5 mm</text>
+      <text class="measure" transform="translate(17 0) rotate(-90)">36.5 mm</text>
     </g>
   </g>
   

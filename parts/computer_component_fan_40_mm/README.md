@@ -22,6 +22,8 @@ Nominal CAD model, angled and top views.
 
 [![Dimensioned drawing of 40 mm square case fan](working_svg.png)](working_svg.svg)
 
+[Printable dimension drawing (PDF)](working_svg.pdf) · [Editable drawing (SVG)](working_svg.svg)
+
 [Part metadata](working.yaml) · [Populate output](../../parts_source/computer_component_fan_40_mm/working.yaml)
 
 <details>

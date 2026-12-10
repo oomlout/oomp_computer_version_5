@@ -28,6 +28,8 @@ Ubiquiti package-contents illustration.
 
 [![Dimensioned drawing of Ubiquiti UniFi AP Long Range](working_svg.png)](working_svg.svg)
 
+[Printable dimension drawing (PDF)](working_svg.pdf) · [Editable drawing (SVG)](working_svg.svg)
+
 [Part metadata](working.yaml) · [Populate output](../../parts_source/computer_network_access_point_ubiqiti_ap_lr/working.yaml)
 
 <details>

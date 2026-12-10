@@ -20,13 +20,15 @@ NETGEAR GS105 product photograph.
 | Part number (taxonomy 15) | gs105 |
 | Manufacturer model | GS105 |
 | Interfaces | 5 × RJ45 · 10/100/1000BASE-T Ethernet |
-| Housing (W × D × H) | 101 × 94 × 27 mm |
+| Housing (W × D × H) | 101 mm (≈4.0 in) × 94 mm (≈3.7 in) × 27 mm (≈1.1 in) |
 | Enclosure | Fanless metal case, desktop or wall mounting |
 | Mass | Approximately 250 g |
 | Power | 12 V DC, 0.5 A external adapter, 2.7 W maximum switch consumption |
 | Switching bandwidth | 10 Gbit/s |
 
 [![Dimensioned drawing of NETGEAR GS105](working_svg.png)](working_svg.svg)
+
+[Printable dimension drawing (PDF)](working_svg.pdf) · [Editable drawing (SVG)](working_svg.svg)
 
 [Part metadata](working.yaml) · [Populate output](../../parts_source/computer_network_switch_5_port_netgear_gs105/working.yaml)
 
@@ -85,6 +87,10 @@ envelope:
   depth_mm: 94
   height_mm: 27
   shape: rectangular
+  source_inches: &id001
+    depth: '3.7'
+    height: '1.1'
+    width: '4.0'
   width_mm: 101
 family: network
 id: computer_network_switch_5_port_netgear_gs105
@@ -101,6 +107,10 @@ kwargs:
     depth_mm: 94
     height_mm: 27
     shape: rectangular
+    source_inches:
+      depth: '3.7'
+      height: '1.1'
+      width: '4.0'
     width_mm: 101
   filter: ''
   modes:
@@ -136,6 +146,7 @@ oobb_details:
     depth_mm: 94
     height_mm: 27
     shape: rectangular
+    source_inches: *id001
     width_mm: 101
   oobb_name: device_envelope
   oobb_type: device_envelope
@@ -153,6 +164,8 @@ research_notes:
 - The joint installation guide explicitly labels width, depth and height as 101, 94
   and 27 mm. The family datasheet lists 94 x 100 x 27 mm without axis labels. The
   model follows the installation guide.
+- "The same installation guide lists the housing as 4.0 \xD7 3.7 \xD7 1.1 in. These\
+  \ are the manufacturer's rounded inch dimensions."
 - Port centres, rear power-jack clearance and wall-mount slots need measurement on
   the unit.
 source_checked: '2026-11-19'
@@ -290,6 +303,7 @@ Use the published housing dimensions for clearance planning. Verify the unit’s
 
 - The catalogue key covers the GS105. The dimensions and power data describe hardware revision v5. Read the underside revision label before using the model for fit.
 - The joint installation guide explicitly labels width, depth and height as 101, 94 and 27 mm. The family datasheet lists 94 x 100 x 27 mm without axis labels. The model follows the installation guide.
+- The same installation guide lists the housing as 4.0 × 3.7 × 1.1 in. These are the manufacturer&#x27;s rounded inch dimensions.
 - Port centres, rear power-jack clearance and wall-mount slots need measurement on the unit.
 
 ### Sources

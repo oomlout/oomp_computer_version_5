@@ -16,10 +16,12 @@ Nominal CAD model, angled and top views.
 | Field | Value |
 | --- | --- |
 | Taxonomy | computer / component / mother_board / micro_atx |
-| Bare PCB (W × D × H) | 243.84 × 243.84 × 1.57 mm |
+| Bare PCB (W × D × H) | 243.84 mm (9.6 in) × 243.84 mm (9.6 in) × 1.57 mm |
 | Mounting holes | 9 × Ø3.96 mm |
 
 [![Dimensioned drawing of MicroATX motherboard](working_svg.png)](working_svg.svg)
+
+[Printable dimension drawing (PDF)](working_svg.pdf) · [Editable drawing (SVG)](working_svg.svg)
 
 [Part metadata](working.yaml) · [Populate output](../../parts_source/computer_component_mother_board_micro_atx/working.yaml)
 

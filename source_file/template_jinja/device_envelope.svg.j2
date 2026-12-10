@@ -26,12 +26,12 @@
     {% endif %}
     <g transform="translate(0 {{ d/2 + 15 }})">
       <path class="dim" d="M{{ -w/2 }} -5v10m0 -5h{{ w }}m0 -5v10"/>
-      <text class="measure" y="23">{{ 'Ø ' if e.shape == 'round' else '' }}{{ e.width_mm }} mm</text>
+      <text class="measure" y="23">{{ 'Ø ' if e.shape == 'round' else '' }}{{ e | housing_dimension('width') }}</text>
     </g>
     {% if e.shape != 'round' %}
     <g transform="translate({{ w/2 + 15 }} 0)">
       <path class="dim" d="M-5 {{ -d/2 }}h10m-5 0v{{ d }}m-5 0h10"/>
-      <text class="measure" transform="translate(17 0) rotate(-90)">{{ e.depth_mm }} mm</text>
+      <text class="measure" transform="translate(17 0) rotate(-90)">{{ e | housing_dimension('depth') }}</text>
     </g>
     {% endif %}
   </g>
@@ -39,7 +39,7 @@
     <rect class="body" x="{{ -w/2 }}" y="{{ -h/2 }}" width="{{ w }}" height="{{ h }}"/>
     <g transform="translate({{ w/2 + 13 }} 0)">
       <path class="dim" d="M-4 {{ -h/2 }}h8m-4 0v{{ h }}m-4 0h8"/>
-      <text x="9" y="5" font-size="15">{{ e.height_mm }} mm</text>
+      <text class="measure" transform="translate(17 0) rotate(-90)">{{ e | housing_dimension('height') }}</text>
     </g>
   </g>
   {% if part.interface %}

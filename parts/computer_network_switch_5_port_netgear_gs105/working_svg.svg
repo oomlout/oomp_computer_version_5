@@ -23,12 +23,12 @@
     
     <g transform="translate(0 97.0)">
       <path class="dim" d="M-88.1063829787234 -5v10m0 -5h176.2127659574468m0 -5v10"/>
-      <text class="measure" y="23">101 mm</text>
+      <text class="measure" y="23">101 mm (≈4.0 in)</text>
     </g>
     
     <g transform="translate(103.1063829787234 0)">
       <path class="dim" d="M-5 -82.0h10m-5 0v164.0m-5 0h10"/>
-      <text class="measure" transform="translate(17 0) rotate(-90)">94 mm</text>
+      <text class="measure" transform="translate(17 0) rotate(-90)">94 mm (≈3.7 in)</text>
     </g>
     
   </g>
@@ -36,7 +36,7 @@
     <rect class="body" x="-88.1063829787234" y="-23.5531914893617" width="176.2127659574468" height="47.1063829787234"/>
     <g transform="translate(101.1063829787234 0)">
       <path class="dim" d="M-4 -23.5531914893617h8m-4 0v47.1063829787234m-4 0h8"/>
-      <text x="9" y="5" font-size="15">27 mm</text>
+      <text class="measure" transform="translate(17 0) rotate(-90)">27 mm (≈1.1 in)</text>
     </g>
   </g>
   

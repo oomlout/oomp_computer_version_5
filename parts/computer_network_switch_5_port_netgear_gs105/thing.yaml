@@ -49,6 +49,10 @@ envelope:
   depth_mm: 94
   height_mm: 27
   shape: rectangular
+  source_inches: &id001
+    depth: '3.7'
+    height: '1.1'
+    width: '4.0'
   width_mm: 101
 family: network
 id: computer_network_switch_5_port_netgear_gs105
@@ -65,6 +69,10 @@ kwargs:
     depth_mm: 94
     height_mm: 27
     shape: rectangular
+    source_inches:
+      depth: '3.7'
+      height: '1.1'
+      width: '4.0'
     width_mm: 101
   filter: ''
   modes:
@@ -100,6 +108,7 @@ oobb_details:
     depth_mm: 94
     height_mm: 27
     shape: rectangular
+    source_inches: *id001
     width_mm: 101
   oobb_name: device_envelope
   oobb_type: device_envelope
@@ -117,6 +126,8 @@ research_notes:
 - The joint installation guide explicitly labels width, depth and height as 101, 94
   and 27 mm. The family datasheet lists 94 x 100 x 27 mm without axis labels. The
   model follows the installation guide.
+- "The same installation guide lists the housing as 4.0 \xD7 3.7 \xD7 1.1 in. These\
+  \ are the manufacturer's rounded inch dimensions."
 - Port centres, rear power-jack clearance and wall-mount slots need measurement on
   the unit.
 source_checked: '2026-11-19'
@@ -287,6 +298,10 @@ thing:
       depth_mm: 94
       height_mm: 27
       shape: rectangular
+      source_inches:
+        depth: '3.7'
+        height: '1.1'
+        width: '4.0'
       width_mm: 101
     filter: ''
     modes:
@@ -311,7 +326,7 @@ thing:
     type: positive
     zz: bottom
   components_string:
-  - oobb_cube_shape_positive_type_all_typ_all_save_type_false_navigation_true_overwrite_'3dpr'_modes_project_oomp_mode_true_oomp_run_{'depth_mm':94_'height_mm':27_'shape':'rectangular'_'width_mm':101}_envelope_device_envelope_oobb_name_128_resolution_bottom_zz_101_94_27_size
+  - oobb_cube_shape_positive_type_all_typ_all_save_type_false_navigation_true_overwrite_'3dpr'_modes_project_oomp_mode_true_oomp_run_{'depth_mm':94_'height_mm':27_'shape':'rectangular'_'source_inches':{'depth':'3.7'_'height':'1.1'_'width':'4.0'}_'width_mm':101}_envelope_device_envelope_oobb_name_128_resolution_bottom_zz_101_94_27_size
   connection_diagram:
     bidirectional_output: true
     input: 12 V DC adapter
@@ -326,6 +341,10 @@ thing:
     depth_mm: 94
     height_mm: 27
     shape: rectangular
+    source_inches: &id002
+      depth: '3.7'
+      height: '1.1'
+      width: '4.0'
     width_mm: 101
   family: network
   id: computer_network_switch_5_port_netgear_gs105
@@ -341,6 +360,10 @@ thing:
       depth_mm: 94
       height_mm: 27
       shape: rectangular
+      source_inches:
+        depth: '3.7'
+        height: '1.1'
+        width: '4.0'
       width_mm: 101
     filter: ''
     modes:
@@ -379,6 +402,7 @@ thing:
       depth_mm: 94
       height_mm: 27
       shape: rectangular
+      source_inches: *id002
       width_mm: 101
     oobb_name: device_envelope
     oobb_type: device_envelope
@@ -395,6 +419,8 @@ thing:
   - The joint installation guide explicitly labels width, depth and height as 101,
     94 and 27 mm. The family datasheet lists 94 x 100 x 27 mm without axis labels.
     The model follows the installation guide.
+  - "The same installation guide lists the housing as 4.0 \xD7 3.7 \xD7 1.1 in. These\
+    \ are the manufacturer's rounded inch dimensions."
   - Port centres, rear power-jack clearance and wall-mount slots need measurement
     on the unit.
   short_name: ''

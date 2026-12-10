@@ -6,19 +6,27 @@ import svg_help
 import svg_styles
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
+from working_dimensions import dimension, housing_dimension, inches
 
 
 def main(**kwargs):
     make_svg(**kwargs)
 
 
+def drawing_template(name, **kwargs):
+    template_root = kwargs.get("template_root", "source_file/template_jinja")
+    environment = Environment(loader=FileSystemLoader(template_root), autoescape=True)
+    environment.filters["dimension"] = dimension
+    environment.filters["inches"] = inches
+    environment.filters["housing_dimension"] = housing_dimension
+    return environment.get_template(name)
+
+
 def draw_envelope(**kwargs):
     part = kwargs["part"]
     envelope = part["envelope"]
     output = kwargs["output"]
-    template_root = kwargs.get("template_root", "source_file/template_jinja")
-    environment = Environment(loader=FileSystemLoader(template_root), autoescape=True)
-    template = environment.get_template("device_envelope.svg.j2")
+    template = drawing_template("device_envelope.svg.j2", **kwargs)
     scale = min(220 / envelope["width_mm"], 164 / envelope["depth_mm"],
                 160 / envelope["height_mm"])
     drawing = template.render(part=part, e=envelope, scale=scale)
@@ -28,18 +36,14 @@ def draw_envelope(**kwargs):
 def draw_fan(**kwargs):
     part = kwargs["part"]
     output = kwargs["output"]
-    template_root = kwargs.get("template_root", "source_file/template_jinja")
-    environment = Environment(loader=FileSystemLoader(template_root), autoescape=True)
-    template = environment.get_template("computer_fan.svg.j2")
+    template = drawing_template("computer_fan.svg.j2", **kwargs)
     output.write_text(template.render(part=part, fan=part["fan_dimensions"]), encoding="utf-8")
 
 
 def draw_mother_board(**kwargs):
     part = kwargs["part"]
     output = kwargs["output"]
-    template_root = kwargs.get("template_root", "source_file/template_jinja")
-    environment = Environment(loader=FileSystemLoader(template_root), autoescape=True)
-    template = environment.get_template("computer_mother_board.svg.j2")
+    template = drawing_template("computer_mother_board.svg.j2", **kwargs)
     output.write_text(template.render(part=part, board=part["mother_board_dimensions"]), encoding="utf-8")
 
 

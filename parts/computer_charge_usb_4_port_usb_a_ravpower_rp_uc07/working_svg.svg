@@ -36,7 +36,7 @@
     <rect class="body" x="-53.75555555555555" y="-22.77777777777778" width="107.5111111111111" height="45.55555555555556"/>
     <g transform="translate(66.75555555555556 0)">
       <path class="dim" d="M-4 -22.77777777777778h8m-4 0v45.55555555555556m-4 0h8"/>
-      <text x="9" y="5" font-size="15">25 mm</text>
+      <text class="measure" transform="translate(17 0) rotate(-90)">25 mm</text>
     </g>
   </g>
   

@@ -9,6 +9,7 @@ from jinja2 import Environment, FileSystemLoader
 import yaml
 
 from oomp_documentation import link, managed, text
+from working_dimensions import dimension, dimensions, housing_dimension
 
 
 def main(**kwargs):
@@ -25,6 +26,9 @@ def main(**kwargs):
     env = Environment(loader=FileSystemLoader(template_root), autoescape=False,
                       trim_blocks=True, lstrip_blocks=True, keep_trailing_newline=True)
     env.filters["cell"] = text
+    env.filters["dimension"] = dimension
+    env.filters["housing_dimension"] = housing_dimension
+    env.globals["dimensions"] = dimensions
     template = env.get_template("computer_part.md.j2")
     records = []
     groups = defaultdict(list)
@@ -57,6 +61,7 @@ def main(**kwargs):
             "caption": caption,
             "thumbnail": "preview_480.png" if "preview_480.png" in files else preview,
             "fan": part.get("fan_dimensions", {}),
+            "drawing_pdf": "working_svg.pdf" in files,
         }
         records.append(record)
         groups[group].append(record)
@@ -80,7 +85,7 @@ def main(**kwargs):
         ])
     root_lines.extend([
         "## Details", "",
-        "Each record carries its full OOMP ID. Dimensioned records include drawings and downloadable models. "
+        "Each record carries its full OOMP ID. Dimensioned records include a printable PDF, an editable SVG and downloadable models. "
         "The network and charging records also link the original manufacturer documents or images.", "",
         "[OOMP base directory](https://github.com/oomlout/oomlout_oomp_version_5) · "
         "[Generator and maintenance guide](README_GENERATOR.md)", "",
@@ -92,8 +97,16 @@ def main(**kwargs):
         root_lines.append(f"| [{text(group)}](parts/README.md#{anchor}) | {len(entries)} |")
         lines.extend([f"## {group}", ""])
         fans = all(r["fan"] for r in entries)
-        lines.extend(["| Part | Preview | Hole centres (mm) | Frame thickness (mm) |" if fans else "| Part | Preview |",
-                      "| --- | --- | ---: | ---: |" if fans else "| --- | --- |"])
+        drawings = any(r["drawing_pdf"] for r in entries)
+        header = "| Part | Preview |"
+        divider = "| --- | --- |"
+        if fans:
+            header += " Hole centres (mm) | Frame thickness (mm) |"
+            divider += " ---: | ---: |"
+        if drawings:
+            header += " Dimension drawing |"
+            divider += " --- |"
+        lines.extend([header, divider])
         for r in entries:
             target = link(r["folder"] / "README.md", index)
             picture = ""
@@ -104,6 +117,8 @@ def main(**kwargs):
             if fans:
                 pitch = r["fan"]["hole_pitch_mm"]
                 row += f' {pitch:g} × {pitch:g} | {r["fan"]["thickness_mm"]:g} |'
+            if drawings:
+                row += f' [PDF]({link(r["folder"] / "working_svg.pdf", index)}) |' if r["drawing_pdf"] else " — |"
             lines.append(row)
         lines.append("")
     root_lines.extend(["", "## Assembly", "",
@@ -117,6 +132,6 @@ def main(**kwargs):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--images", action="store_true", help="Rebuild image sheets and PNG previews first.")
+    parser.add_argument("--images", action="store_true", help="Rebuild drawing PDFs, image sheets and PNG previews first.")
     parser.add_argument("--filter", dest="part_filter", default="", help="Part ID substring.")
     main(**vars(parser.parse_args()))

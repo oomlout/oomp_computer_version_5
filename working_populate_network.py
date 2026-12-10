@@ -74,6 +74,11 @@ def main(**kwargs):
             "width_mm": 101,
             "depth_mm": 94,
             "height_mm": 27,
+            "source_inches": {
+                "width": "4.0",
+                "depth": "3.7",
+                "height": "1.1",
+            },
         },
         "interface": {
             "count": 5,
@@ -94,6 +99,7 @@ def main(**kwargs):
         "research_notes": [
             "The catalogue key covers the GS105. The dimensions and power data describe hardware revision v5. Read the underside revision label before using the model for fit.",
             "The joint installation guide explicitly labels width, depth and height as 101, 94 and 27 mm. The family datasheet lists 94 x 100 x 27 mm without axis labels. The model follows the installation guide.",
+            "The same installation guide lists the housing as 4.0 × 3.7 × 1.1 in. These are the manufacturer's rounded inch dimensions.",
             "Port centres, rear power-jack clearance and wall-mount slots need measurement on the unit.",
         ],
         "sources": {
