@@ -1,6 +1,6 @@
 # OOMP computer equipment
 
-[Browse the computer parts catalogue](parts/README.md). Each part page brings together the manufacturer image, source documents, specifications, dimensioned drawing, connection diagram and housing model. The catalogue starts with the RAVPower RP-UC07 charger, Ubiquiti UAP-LR access point and NETGEAR GS105 switch.
+[Browse the computer parts catalogue](parts/README.md). Part pages collect specifications, source documents, drawings and models as available. The [square case fan index](parts/README.md#square-case-fans) lists the six frame sizes by mounting pitch and includes dimensioned drawings and 3D models for each fan.
 
 ## Build from the project root
 
@@ -15,8 +15,8 @@ The included originals support offline builds. Use the same Python environment a
 
 ## Add a part
 
-1. Copy one dictionary in [working_populate_charge.py](working_populate_charge.py) or [working_populate_network.py](working_populate_network.py). Give it a descriptive variable name and append it to that module’s `options` list. Both modules return fresh dictionaries on each call.
-2. Set `device_type`, optional `variant_slug`, `manufacturer` and `part_number` using lowercase underscore slugs. The dispatcher sets taxonomy 1 to `computer`, 2 to the family, 3 to the device type, 4 to the variant, 14 to the manufacturer and 15 to the part number. Empty slots drop out of the folder name. Put the spelling and punctuation from the product label in `manufacturer_model`.
+1. Copy one declaration in [working_populate_component.py](working_populate_component.py), [working_populate_charge.py](working_populate_charge.py), or [working_populate_network.py](working_populate_network.py). Append it to the family’s options list.
+2. Set `device_type`, optional `variant_slug_1`, `variant_slug_2` and subsequent numbered variants, plus `manufacturer` and `part_number` using lowercase underscore slugs. The dispatcher sets taxonomy 1 to `computer`, 2 to the family, 3 to the device type, numbered variants from taxonomy 4 onward, 14 to the manufacturer and 15 to the part number. The older `variant_slug` key remains supported as the first variant. Empty slots drop out of the folder name. Put the spelling and punctuation from the product label in `manufacturer_model`.
 3. Add the exact revision or regional version under `variant`. Put factual values with units under `specifications`. Record the manufacturer URL and section or page under `sources`, the date under `source_checked`, and any assumptions or missing measurements under `research_notes`.
 4. When dimensions are available, add `envelope` with `shape` (`round` or `rectangular`), `width_mm`, `depth_mm` and `height_mm`. Width is across the front, depth is front to back, and height is above the base. The 3D model and both drawing views use these values. A part without dimensions can still have a catalogue record, label and research page.
 5. Use `interface` for connector count, type and function. The optional `connection_diagram` adds power and signal connections below the dimensioned views.
@@ -35,4 +35,6 @@ The included originals support offline builds. Use the same Python environment a
 
 ## Model scope
 
-All three models describe nominal external housing dimensions in millimetres, centred in XY with the base at Z = 0. Mount features, socket centres and cable clearances still need measurement. The access point retains the requested catalogue key `ubiqiti/ap_lr` and records the printed identity **Ubiquiti UAP-LR**. The GS105 page documents the v5 dimensional sources. The RP-UC07 page identifies the black 40 W version and the orientation inferred from its product photograph.
+Models use millimetres, centred in XY with the base at Z = 0. The fan `fan_dimensions` records drive both the four-hole patterns in [working_fan.py](working_fan.py) and the dimensioned drawings in [working_svg.py](working_svg.py). The fan shroud, rotor and supports are simplified for layout. The fan models export through OpenSCAD. To rebuild the fan family, run `python working.py --filter computer_component_fan_ --stl`.
+
+The charger and network models describe external housings. Mount features, socket centres and cable clearances still need measurement. The access point retains the catalogue key `ubiqiti/ap_lr` and records the printed identity **Ubiquiti UAP-LR**. The GS105 page documents the v5 dimensional sources. The RP-UC07 page identifies the black 40 W version and the orientation inferred from its product photograph.

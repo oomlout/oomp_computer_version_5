@@ -4,7 +4,7 @@ from pathlib import Path
 
 import oomp
 import yaml
-from working_populate import set_envelope_details
+from working_populate import set_envelope_details, set_fan_details
 
 
 def main(**kwargs):
@@ -27,7 +27,9 @@ def main(**kwargs):
                     source[key].update(value)
                 else:
                     source[key] = value
-            if source.get("envelope") and overrides.keys() & {"envelope", "run_scad", "run_solidcraft"}:
+            if source.get("fan_dimensions") and overrides.keys() & {"fan_dimensions", "run_scad", "run_solidcraft"}:
+                set_fan_details(option=source, part_id=part_id)
+            elif source.get("envelope") and overrides.keys() & {"envelope", "run_scad", "run_solidcraft"}:
                 set_envelope_details(option=source, part_id=part_id)
 
         part = oomp.add_part(**source, make_files=False)

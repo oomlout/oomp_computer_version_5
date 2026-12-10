@@ -9,20 +9,28 @@
 | Field | Value |
 | --- | --- |
 | OOMP ID | `{{ p.id }}` |
+{% if p.manufacturer_model or p.part_number -%}
 | Manufacturer model | {{ p.manufacturer_model | default(p.part_number) }} |
+{% endif -%}
 {% if p.interface -%}
 | Interfaces | {{ p.interface.count }} × {{ p.interface.connector }} · {{ p.interface.function }} |
 {% endif -%}
 {% if p.envelope -%}
 | Housing (W × D × H) | {{ p.envelope.width_mm }} × {{ p.envelope.depth_mm }} × {{ p.envelope.height_mm }} mm |
 {% endif -%}
+{% if p.fan_dimensions -%}
+{% set fan = p.fan_dimensions -%}
+| Bare frame | {{ fan.size_mm }} × {{ fan.size_mm }} × {{ fan.thickness_mm }} mm |
+| Mounting hole centres | {{ fan.hole_pitch_mm }} × {{ fan.hole_pitch_mm }} mm |
+| Mounting holes | 4 × Ø{{ fan.hole_diameter_mm }} mm |
+{% endif -%}
 {% for key, value in p.get('specifications', {}).items() -%}
 | {{ key }} | {{ value }} |
 {% endfor %}
 {% if 'working_svg.svg' in files %}
-![Dimensioned housing envelope](working_svg.svg)
+![{{ 'Dimensioned fan mounting drawing' if p.fan_dimensions else 'Dimensioned housing envelope' }}](working_svg.svg)
 {% endif %}
-[Catalogue record](working.yaml) · [Stock label](label_oomp.svg){% if '3dpr.scad' in files %} · [OpenSCAD model](3dpr.scad){% endif %}{% if '3dpr.stl' in files %} · [STL model](3dpr.stl){% endif %}
+[Catalogue record](working.yaml) · [Stock label](label_oomp.svg){% if '3dpr.scad' in files %} · [OpenSCAD model](3dpr.scad){% endif %}{% if '3dpr.stl' in files %} · [STL model](3dpr.stl){% endif %}{% if p.fan_dimensions and '3dpr.png' in files %} · [Model preview](3dpr.png){% endif %}
 {% if 'true.step' in files %}
 [STEP model](true.step) · [Editable SolidCraft model](true.solidcraft)
 {% endif %}

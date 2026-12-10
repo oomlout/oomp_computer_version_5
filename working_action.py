@@ -25,10 +25,29 @@ def main(**kwargs):
         (folder / "README.md").write_text(page.render(p=part, files=files).strip() + "\n", encoding="utf-8")
 
     index = ["# Computer parts", ""]
-    for path in sorted(parts_root.glob("*/README.md")):
-        with path.open(encoding="utf-8") as handle:
+    fans = []
+    other_parts = []
+    for page_path in sorted(parts_root.glob("*/README.md")):
+        with page_path.open(encoding="utf-8") as handle:
             title = handle.readline().removeprefix("# ").strip()
-        index.append(f"- [{title}]({path.parent.name}/README.md)")
+        link = f"[{title}]({page_path.parent.name}/README.md)"
+        data_path = page_path.with_name("working.yaml")
+        part = (yaml.safe_load(data_path.read_text(encoding="utf-8")) or {}) if data_path.is_file() else {}
+        fan = part.get("fan_dimensions")
+        if fan:
+            fans.append((fan["size_mm"], link, fan["hole_pitch_mm"], fan["thickness_mm"]))
+        else:
+            other_parts.append(f"- {link}")
+    if fans:
+        index.extend([
+            "## Square case fans", "",
+            "| Fan | Hole centres (mm) | Frame thickness (mm) |",
+            "| --- | ---: | ---: |",
+        ])
+        for _, link, pitch, thickness in sorted(fans):
+            index.append(f"| {link} | {pitch:g} × {pitch:g} | {thickness:g} |")
+        index.extend(["", "## Other computer parts", ""])
+    index.extend(other_parts)
     parts_root.mkdir(parents=True, exist_ok=True)
     (parts_root / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")
 

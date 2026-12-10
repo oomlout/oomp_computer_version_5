@@ -84,6 +84,11 @@ def get_parts(kwargs, oomp_mode):
 
     return parts
 
+def get_computer_fan(thing, **kwargs):
+    import working_fan
+    working_fan.draw(thing, oobb=oobb, **kwargs)
+
+
 def get_device_envelope(thing, **kwargs):
     """Nominal housing for clearance studies, centred in XY with its base at Z=0."""
     envelope = kwargs["envelope"]

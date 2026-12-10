@@ -1,0 +1,49 @@
+device_type: fan
+display_name: 60 mm square case fan
+family: component
+fan_dimensions:
+  hole_diameter_mm: 4.3
+  hole_pitch_mm: 50
+  opening_diameter_mm: 55
+  size_mm: 60
+  thickness_mm: 25
+manufacturer: ''
+oobb_details:
+  fan_dimensions:
+    hole_diameter_mm: 4.3
+    hole_pitch_mm: 50
+    opening_diameter_mm: 55
+    size_mm: 60
+    thickness_mm: 25
+  oobb_type: computer_fan
+  overhang: true
+  resolution: 128
+  run_scad: true
+  run_solidcraft: false
+oobb_type: computer_fan
+part_number: ''
+research_notes:
+- Reference dimensions are nominal for the bare square frame. Fan thickness, corner
+  details and mounting hardware can vary by supplier.
+- The circular opening, hub and impeller are simplified for layout. Cable, connector
+  and anti-vibration pads are omitted.
+source_checked: '2026-12-10'
+sources:
+  Noctua NF-A6x25 FLX, mechanical specifications and drawing (page 2): https://cdn.noctua.at/media/67bd8681/5417d575-00ef-4c60-a2d4-f9a38c038abb/Noctua%20NF-A6x25%20FLX%20Specification.pdf#page=2
+taxonomy_1: computer
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: component
+taxonomy_3: fan
+taxonomy_4: 60_mm
+taxonomy_5: ''
+taxonomy_6: ''
+taxonomy_7: ''
+taxonomy_8: ''
+taxonomy_9: ''
+variant: Generic square axial PC fan
+variant_slug_1: 60_mm

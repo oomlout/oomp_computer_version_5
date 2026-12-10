@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 454" width="760" height="454" role="img" aria-labelledby="title desc">
+  <title id="title">120 mm square case fan mounting dimensions</title>
+  <desc id="desc">120 mm square frame, 25 mm thick. Four 4.3 mm holes on 105 mm square centres.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5 0 10Z" fill="#147d83"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #183339 }
+    .body { fill: #e1f0ec; stroke: #225a58; stroke-width: 1.5 }
+    .cut { fill: #fafcf9; stroke: #225a58; stroke-width: 1.5 }
+    .extension, .centre, .dimension, .leader { fill: none; stroke: #147d83; stroke-width: 1.15 }
+    .dimension { marker-start: url(#arrow); marker-end: url(#arrow) }
+    .leader { marker-end: url(#arrow) }
+    .centre { stroke-dasharray: 8 3 2 3; opacity: .65 }
+    .measure { font-size: 14px; text-anchor: middle }
+    .view { font-size: 12px; font-weight: bold; letter-spacing: 1px }
+  </style>
+  <rect width="760" height="454" fill="#fafcf9"/>
+  <text x="30" y="29" font-size="11" letter-spacing="1.4" fill="#147d83">OOMP / COMPUTER / MECHANICAL DRAWING</text>
+  <text x="30" y="57" font-size="25" font-weight="bold">120 mm square case fan</text>
+  <path d="M30 72H730 M30 408H730" stroke="#b8ccc8"/>
+  <g transform="translate(215 223)">
+    <rect class="body" x="-104" y="-104" width="208" height="208"/>
+    <circle class="cut" r="98.8"/>
+    <path d="M-98.8 0H98.8 M0 -98.8V98.8" stroke="#b1ceca" stroke-width="4"/>
+    <path transform="rotate(0.0) scale(0.988)"
+          d="M30 -10 Q66 -13 87 21 Q89 27 83 30 Q53 15 30 12Z" fill="#b1ceca" stroke="#225a58" stroke-width="1"/>
+    <path transform="rotate(51.42857142857143) scale(0.988)"
+          d="M30 -10 Q66 -13 87 21 Q89 27 83 30 Q53 15 30 12Z" fill="#b1ceca" stroke="#225a58" stroke-width="1"/>
+    <path transform="rotate(102.85714285714286) scale(0.988)"
+          d="M30 -10 Q66 -13 87 21 Q89 27 83 30 Q53 15 30 12Z" fill="#b1ceca" stroke="#225a58" stroke-width="1"/>
+    <path transform="rotate(154.28571428571428) scale(0.988)"
+          d="M30 -10 Q66 -13 87 21 Q89 27 83 30 Q53 15 30 12Z" fill="#b1ceca" stroke="#225a58" stroke-width="1"/>
+    <path transform="rotate(205.71428571428572) scale(0.988)"
+          d="M30 -10 Q66 -13 87 21 Q89 27 83 30 Q53 15 30 12Z" fill="#b1ceca" stroke="#225a58" stroke-width="1"/>
+    <path transform="rotate(257.14285714285717) scale(0.988)"
+          d="M30 -10 Q66 -13 87 21 Q89 27 83 30 Q53 15 30 12Z" fill="#b1ceca" stroke="#225a58" stroke-width="1"/>
+    <path transform="rotate(308.57142857142856) scale(0.988)"
+          d="M30 -10 Q66 -13 87 21 Q89 27 83 30 Q53 15 30 12Z" fill="#b1ceca" stroke="#225a58" stroke-width="1"/>
+    <circle class="body" r="36.556"/>
+    <circle class="cut mounting-hole" cx="-91.0" cy="-91.0" r="3.7266666666666666"/>
+    <path class="centre" d="M-97.72666666666666 -91.0H-84.27333333333334 M-91.0 -97.72666666666666V-84.27333333333334"/>
+    <circle class="cut mounting-hole" cx="-91.0" cy="91.0" r="3.7266666666666666"/>
+    <path class="centre" d="M-97.72666666666666 91.0H-84.27333333333334 M-91.0 84.27333333333334V97.72666666666666"/>
+    <circle class="cut mounting-hole" cx="91.0" cy="-91.0" r="3.7266666666666666"/>
+    <path class="centre" d="M84.27333333333334 -91.0H97.72666666666666 M91.0 -97.72666666666666V-84.27333333333334"/>
+    <circle class="cut mounting-hole" cx="91.0" cy="91.0" r="3.7266666666666666"/>
+    <path class="centre" d="M84.27333333333334 91.0H97.72666666666666 M91.0 84.27333333333334V97.72666666666666"/>
+    </g>
+  <path class="extension" d="M111 117V101 M319 117V101"/>
+  <path class="dimension" d="M111 101H319"/>
+  <text class="measure" x="215.0" y="95">120</text>
+  <path class="extension" d="M109 119H81 M109 327H81"/>
+  <path class="dimension" d="M81 119V327"/>
+  <text class="measure" transform="translate(75 223.0) rotate(-90)">120</text>
+  <path class="extension" d="M124.0 320.7266666666667V361 M306.0 320.7266666666667V361"/>
+  <path class="dimension" d="M124.0 361H306.0"/>
+  <text class="measure" x="215.0" y="355">105</text>
+  <path class="extension" d="M312.7266666666667 132.0H367 M312.7266666666667 314.0H367"/>
+  <path class="dimension" d="M367 132.0V314.0"/>
+  <text class="measure" transform="translate(361 223.0) rotate(-90)">105</text>
+  <path class="leader" d="M503 106H390L308.6086666666667 129.39133333333334"/>
+  <text x="502" y="101" font-size="14" text-anchor="end">4 × Ø4.3</text>
+  <text x="215" y="392" class="view" text-anchor="middle">FRONT</text>
+  <g transform="translate(566 223)">
+    <rect class="body" x="-104" y="-21.666666666666668" width="208" height="43.333333333333336"/>
+    <path class="centre" d="M-112 0H112"/>
+    <path class="centre" d="M-91.0 -27.666666666666668V27.666666666666668"/>
+    <path class="centre" d="M91.0 -27.666666666666668V27.666666666666668"/>
+    </g>
+  <path class="extension" d="M672 201.33333333333334H706 M672 244.66666666666666H706"/>
+  <path class="dimension" d="M706 201.33333333333334V244.66666666666666"/>
+  <text class="measure" transform="translate(700 223.0) rotate(-90)">25</text>
+  <text x="566" y="392" class="view" text-anchor="middle">SIDE</text>
+  <text x="30" y="433" font-size="13">Nominal dimensions in mm. Bare frame shown. Impeller geometry is illustrative.</text>
+</svg>

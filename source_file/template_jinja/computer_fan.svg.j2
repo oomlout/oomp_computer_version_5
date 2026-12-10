@@ -1,0 +1,72 @@
+{% set scale = 208 / fan.size_mm -%}
+{% set pitch = fan.hole_pitch_mm * scale / 2 -%}
+{% set along = fan.hole_diameter_mm * scale / 2 -%}
+{% set opening = fan.opening_diameter_mm * scale / 2 -%}
+{% set depth = fan.thickness_mm * scale -%}
+{% macro horizontal(x1, x2, source_y, y, label) -%}
+  <path class="extension" d="M{{ x1 }} {{ source_y }}V{{ y }} M{{ x2 }} {{ source_y }}V{{ y }}"/>
+  <path class="dimension" d="M{{ x1 }} {{ y }}H{{ x2 }}"/>
+  <text class="measure" x="{{ (x1 + x2)/2 }}" y="{{ y - 6 }}">{{ label }}</text>
+{%- endmacro -%}
+{% macro vertical(y1, y2, source_x, x, label) -%}
+  <path class="extension" d="M{{ source_x }} {{ y1 }}H{{ x }} M{{ source_x }} {{ y2 }}H{{ x }}"/>
+  <path class="dimension" d="M{{ x }} {{ y1 }}V{{ y2 }}"/>
+  <text class="measure" transform="translate({{ x - 6 }} {{ (y1 + y2)/2 }}) rotate(-90)">{{ label }}</text>
+{%- endmacro -%}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 454" width="760" height="454" role="img" aria-labelledby="title desc">
+  <title id="title">{{ part.display_name }} mounting dimensions</title>
+  <desc id="desc">{{ fan.size_mm }} mm square frame, {{ fan.thickness_mm }} mm thick. Four {{ fan.hole_diameter_mm }} mm holes on {{ fan.hole_pitch_mm }} mm square centres.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5 0 10Z" fill="#147d83"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #183339 }
+    .body { fill: #e1f0ec; stroke: #225a58; stroke-width: 1.5 }
+    .cut { fill: #fafcf9; stroke: #225a58; stroke-width: 1.5 }
+    .extension, .centre, .dimension, .leader { fill: none; stroke: #147d83; stroke-width: 1.15 }
+    .dimension { marker-start: url(#arrow); marker-end: url(#arrow) }
+    .leader { marker-end: url(#arrow) }
+    .centre { stroke-dasharray: 8 3 2 3; opacity: .65 }
+    .measure { font-size: 14px; text-anchor: middle }
+    .view { font-size: 12px; font-weight: bold; letter-spacing: 1px }
+  </style>
+  <rect width="760" height="454" fill="#fafcf9"/>
+  <text x="30" y="29" font-size="11" letter-spacing="1.4" fill="#147d83">OOMP / COMPUTER / MECHANICAL DRAWING</text>
+  <text x="30" y="57" font-size="25" font-weight="bold">{{ part.display_name }}</text>
+  <path d="M30 72H730 M30 408H730" stroke="#b8ccc8"/>
+  <g transform="translate(215 223)">
+    <rect class="body" x="-104" y="-104" width="208" height="208"/>
+    <circle class="cut" r="{{ opening }}"/>
+    <path d="M{{ -opening }} 0H{{ opening }} M0 {{ -opening }}V{{ opening }}" stroke="#b1ceca" stroke-width="4"/>
+    {% for index in range(7) -%}
+    <path transform="rotate({{ index * 360 / 7 }}) scale({{ opening / 100 }})"
+          d="M30 -10 Q66 -13 87 21 Q89 27 83 30 Q53 15 30 12Z" fill="#b1ceca" stroke="#225a58" stroke-width="1"/>
+    {% endfor -%}
+    <circle class="body" r="{{ opening * 0.37 }}"/>
+    {% for x in [-pitch, pitch] -%}
+    {% for y in [-pitch, pitch] -%}
+    <circle class="cut mounting-hole" cx="{{ x }}" cy="{{ y }}" r="{{ along }}"/>
+    <path class="centre" d="M{{ x - along - 3 }} {{ y }}H{{ x + along + 3 }} M{{ x }} {{ y - along - 3 }}V{{ y + along + 3 }}"/>
+    {% endfor -%}
+    {% endfor -%}
+  </g>
+  {{ horizontal(111, 319, 117, 101, fan.size_mm) }}
+  {{ vertical(119, 327, 109, 81, fan.size_mm) }}
+  {{ horizontal(215 - pitch, 215 + pitch, 223 + pitch + along + 3, 361, fan.hole_pitch_mm) }}
+  {{ vertical(223 - pitch, 223 + pitch, 215 + pitch + along + 3, 367, fan.hole_pitch_mm) }}
+  <path class="leader" d="M503 106H390L{{ 215 + pitch + along * 0.7 }} {{ 223 - pitch - along * 0.7 }}"/>
+  <text x="502" y="101" font-size="14" text-anchor="end">4 × Ø{{ fan.hole_diameter_mm }}</text>
+  <text x="215" y="392" class="view" text-anchor="middle">FRONT</text>
+  <g transform="translate(566 223)">
+    <rect class="body" x="-104" y="{{ -depth/2 }}" width="208" height="{{ depth }}"/>
+    <path class="centre" d="M-112 0H112"/>
+    {% for x in [-pitch, pitch] -%}
+    <path class="centre" d="M{{ x }} {{ -depth/2 - 6 }}V{{ depth/2 + 6 }}"/>
+    {% endfor -%}
+  </g>
+  {{ vertical(223 - depth/2, 223 + depth/2, 672, 706, fan.thickness_mm) }}
+  <text x="566" y="392" class="view" text-anchor="middle">SIDE</text>
+  <text x="30" y="433" font-size="13">Nominal dimensions in mm. Bare frame shown. Impeller geometry is illustrative.</text>
+</svg>
