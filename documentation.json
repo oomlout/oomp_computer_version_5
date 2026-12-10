@@ -1,0 +1,21 @@
+{
+  "title": "OOMP computer equipment",
+  "summary": "Computer components, USB charging equipment and network devices for inventory and mechanical layout. Use the fan and motherboard drawings to compare mounting patterns, or open a named device for its housing dimensions and manufacturer references.",
+  "representative": "computer_component_fan_120_mm",
+  "groups": {
+    "fan": "Square case fans",
+    "mother_board": "Motherboards",
+    "case": "Cases",
+    "hard_drive": "Hard drives",
+    "usb": "USB chargers",
+    "access_point": "Access points",
+    "switch": "Network switches"
+  },
+  "titles": {
+    "computer_component_case_atx_mid_tower": "ATX mid-tower case",
+    "computer_component_case_atx_mid_tower_nzxt_ca_h500b_w1": "NZXT ATX mid-tower case, CA-H500B-W1",
+    "computer_component_hard_drive_2_5_inch": "2.5-inch hard drive",
+    "computer_component_hard_drive_3_5_inch": "3.5-inch hard drive",
+    "computer_component_mother_board_atx": "ATX motherboard"
+  }
+}

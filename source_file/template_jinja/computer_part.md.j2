@@ -1,65 +1,117 @@
-# {{ p.display_name | default(p.name) }}
+# {{ r.title | cell }}
 
-{{ p.variant | default('') }}
-{% for name, asset in p.get('assets', {}).items() if name in ['image.png', 'image.jpg'] %}
-![{{ asset.title }}]({{ name }})
-{% endfor %}
-## Identification
+## Summary
+
+{% if p.variant %}
+{{ p.variant | cell }}.
+{% elif p.manufacturer %}
+Catalogue entry for {{ r.title | cell }}. Its manufacturer and part number identify the case.
+{% else %}
+Generic {{ r.title | lower | cell }} inventory record. This entry identifies the form factor.
+{% endif %}
+{% if r.preview %}
+
+[![{{ r.caption | cell }}]({{ r.thumbnail }})]({{ r.preview }})
+
+{{ r.caption | cell }}.
+{% endif %}
+
+## Details
+
+**OOMP ID** `{{ p.id }}`
 
 | Field | Value |
 | --- | --- |
-| OOMP ID | `{{ p.id }}` |
-{% if p.manufacturer_model or p.part_number -%}
-| Manufacturer model | {{ p.manufacturer_model | default(p.part_number) }} |
-{% endif -%}
-{% if p.interface -%}
-| Interfaces | {{ p.interface.count }} × {{ p.interface.connector }} · {{ p.interface.function }} |
-{% endif -%}
-{% if p.envelope -%}
+| Taxonomy | {% for i in range(1, 16) if p.get("taxonomy_" ~ i) %}{{ " / " if not loop.first }}{{ p["taxonomy_" ~ i] | cell }}{% endfor %} |
+{% if p.taxonomy_14 %}
+| Manufacturer (taxonomy 14) | {{ p.taxonomy_14 | cell }} |
+{% endif %}
+{% if p.taxonomy_15 %}
+| Part number (taxonomy 15) | {{ p.taxonomy_15 | cell }} |
+{% endif %}
+{% if p.manufacturer_model or p.part_number %}
+| Manufacturer model | {{ (p.get('manufacturer_model') or p.part_number) | cell }} |
+{% endif %}
+{% if p.interface %}
+| Interfaces | {{ p.interface.count }} × {{ p.interface.connector | cell }} · {{ p.interface.function | cell }} |
+{% endif %}
+{% if p.envelope %}
 | Housing (W × D × H) | {{ p.envelope.width_mm }} × {{ p.envelope.depth_mm }} × {{ p.envelope.height_mm }} mm |
-{% endif -%}
-{% if p.fan_dimensions -%}
-{% set fan = p.fan_dimensions -%}
+{% endif %}
+{% if p.fan_dimensions %}
+{% set fan = p.fan_dimensions %}
 | Bare frame | {{ fan.size_mm }} × {{ fan.size_mm }} × {{ fan.thickness_mm }} mm |
 | Mounting hole centres | {{ fan.hole_pitch_mm }} × {{ fan.hole_pitch_mm }} mm |
 | Mounting holes | 4 × Ø{{ fan.hole_diameter_mm }} mm |
-{% endif -%}
-{% if p.mother_board_dimensions -%}
-{% set board = p.mother_board_dimensions -%}
+{% endif %}
+{% if p.mother_board_dimensions %}
+{% set board = p.mother_board_dimensions %}
 | Bare PCB (W × D × H) | {{ board.width_mm }} × {{ board.depth_mm }} × {{ board.thickness_mm }} mm |
 | Mounting holes | {{ board.mounts | length }} × Ø{{ board.hole_diameter_mm }} mm |
-{% endif -%}
-{% for key, value in p.get('specifications', {}).items() -%}
-| {{ key }} | {{ value }} |
+{% endif %}
+{% for key, value in p.get('specifications', {}).items() %}
+| {{ key | cell }} | {{ value | cell }} |
 {% endfor %}
+
 {% if 'working_svg.svg' in files %}
-![{{ 'Dimensioned fan mounting drawing' if p.fan_dimensions else 'Dimensioned motherboard mounting drawing' if p.mother_board_dimensions else 'Dimensioned housing envelope' }}](working_svg.svg)
-{% endif %}
-[Catalogue record](working.yaml) · [Stock label](label_oomp.svg){% if '3dpr.scad' in files %} · [OpenSCAD model](3dpr.scad){% endif %}{% if '3dpr.stl' in files %} · [STL model](3dpr.stl){% endif %}{% if (p.fan_dimensions or p.mother_board_dimensions) and '3dpr.png' in files %} · [Model preview](3dpr.png){% endif %}
-{% if 'true.step' in files %}
-[STEP model](true.step) · [Editable SolidCraft model](true.solidcraft)
-{% endif %}
+[![Dimensioned drawing of {{ r.title | cell }}]({{ 'working_svg.png' if 'working_svg.png' in files else 'working_svg.svg' }})](working_svg.svg)
 
+{% endif %}
+[Part metadata](working.yaml) · [Populate output](../../parts_source/{{ p.id }}/working.yaml)
+
+<details>
+<summary>Full part metadata</summary>
+
+{{ fence }}yaml
+{{ metadata }}
+{{ fence }}
+
+</details>
+
+## Parts
+
+[Canonical part folder](./) · [Computer parts index](../README.md)
+
+{% for name, title in [('3dpr_presentation.png', 'Angled and top model views'), ('3dpr.png', 'OpenSCAD preview'), ('3dpr.scad', 'Editable OpenSCAD model'), ('3dpr.stl', 'STL model'), ('true.step', 'STEP model'), ('true.solidcraft', 'Editable SolidCraft model'), ('label_oomp.svg', 'Inventory label')] if name in files %}
+- [{{ title }}]({{ name }})
+{% endfor %}
+
+## Assembly
+
+{% if p.fan_dimensions %}
+Use the hole-centre spacing above to match the frame to a fan mount. Check the thickness and hardware on the selected fan.
+{% elif p.mother_board_dimensions %}
+Match the labelled holes in the drawing to the standoffs on the chassis. Check each position against the actual PCB.
+{% elif p.envelope %}
+Use the published housing dimensions for clearance planning. Verify the unit’s revision, mounting points and cable exits before fitting it.
+{% else %}
+This identification record has no verified mounting dimensions or installation procedure.
+{% endif %}
 {% if p.research_notes %}
-## Research and measurements
 
-{% for note in p.research_notes -%}
-- {{ note }}
+### Research and measurements
+
+{% for note in p.research_notes %}
+- {{ note | cell }}
 {% endfor %}
 {% endif %}
 {% if p.sources %}
-## Manufacturer references
 
-Sources checked {{ p.source_checked | default('during catalogue entry') }}.
+### Sources
 
-{% for title, url in p.sources.items() -%}
-- [{{ title }}]({{ url }})
+{% if p.source_checked %}
+Checked {{ p.source_checked }}.
+
+{% endif %}
+{% for title, url in p.sources.items() %}
+- [{{ title | cell }}]({{ url }})
 {% endfor %}
 {% endif %}
 {% if p.assets %}
-## Reference files
 
-{% for name, asset in p.assets.items() -%}
-- {{ asset.title }} · [Local copy](../../source_file/research/{{ p.id }}/{{ name }}) · [Manufacturer original]({{ asset.url }})
+### Reference files
+
+{% for name, asset in p.assets.items() %}
+- {{ asset.title | cell }} · [Local copy](../../source_file/research/{{ p.id }}/{{ name }}) · [Manufacturer original]({{ asset.url }})
 {% endfor %}
 {% endif %}

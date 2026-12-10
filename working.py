@@ -69,16 +69,14 @@ def run(**kwargs):
         working_svg.main(**kwargs_2)
 
 
-    if kwargs.get("run_action", False):
-        import working_action
-        working_action.main(**kwargs)    
-
-    # Opt-in native route runs after legacy actions/OOMP regeneration.
     if kwargs.get("run_solidcraft", False):
         import working_solidcraft
         working_solidcraft.main(solidcraft_context=native_context)
 
-
+    # Documentation inventories the completed part folders, including native exports.
+    if kwargs.get("run_action", False):
+        import working_action
+        working_action.main(**kwargs)
 
 
 if __name__ == '__main__':
